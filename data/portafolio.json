@@ -1049,16 +1049,16 @@
               "numero": 14,
               "badge": "Semana 14",
               "titulo": "Tema: Arboles binarios de busqueda",
-              "tema": "Proyecto 1: gestion y busqueda de productos de un almacen con BST e interfaz grafica",
-              "descripcion": "Entregas de la semana: informe tecnico en 16 infografias y codigo fuente en NetBeans.",
-              "resumenChatbot": "Semana 14 de Algoritmos: Arboles. Proyecto 1, sistema de gestion y busqueda de productos para un almacen comercial: aplicacion de escritorio en Java con interfaz grafica y arquitectura Modelo - DAO - Vista. Cada producto (codigo, nombre, categoria, marca, precio, stock, fecha de registro) se guarda en un arbol binario de busqueda ordenado por codigo (izquierda menores, derecha mayores). 15 operaciones: registrar, insertar, buscar, actualizar, eliminar (hoja, un hijo, dos hijos), recorridos inorden, preorden y postorden, codigo menor y mayor, reporte ascendente (inorden), stock menor a un limite y valor total del inventario (suma de precio x stock). 16 infografias: informe tecnico + una por operacion. Version sacijim Java 11 (Swing), codigo en Semana14_sacijim.zip.",
+              "tema": "Proyectos 1, 2 y 3: almacen comercial, expedientes academicos y estudio juridico con BST e interfaz grafica",
+              "descripcion": "Entregas de la semana: 3 proyectos con informe tecnico, manual de usuario e infografias por operacion (62 en total) y codigo fuente en NetBeans.",
+              "resumenChatbot": "Semana 14 de Algoritmos: Arboles. Proyecto 1, sistema de gestion y busqueda de productos para un almacen comercial: aplicacion de escritorio en Java con interfaz grafica y arquitectura Modelo - DAO - Vista. Cada producto (codigo, nombre, categoria, marca, precio, stock, fecha de registro) se guarda en un arbol binario de busqueda ordenado por codigo (izquierda menores, derecha mayores). 15 operaciones: registrar, insertar, buscar, actualizar, eliminar (hoja, un hijo, dos hijos), recorridos inorden, preorden y postorden, codigo menor y mayor, reporte ascendente (inorden), stock menor a un limite y valor total del inventario (suma de precio x stock). 16 infografias: informe tecnico + una por operacion. Proyecto 2, sistema de gestion de expedientes academicos: estudiantes en un BST por codigo con busqueda por DNI, recorridos, rango de codigos, reportes por carrera y ciclo, promedios y altura. 21 infografias (informe, manual y 19 operaciones). Proyecto 3, estudio juridico: expedientes de casos legales en un BST por codigo con cliente (DNI o RUC), abogado, tipo de proceso, 5 estados procesales con historial de cambios, audiencias proximas, rango, conteo por estado, reporte por tipo, altura y busqueda complementaria. 25 infografias (informe, manual y 23 operaciones). Version sacijim Java 11 (Swing), codigo en Semana14_sacijim.zip.",
               "explicacionTecnica": "Version sacijim Java 11: ArbolProductos con metodos recursivos (insertarRec, buscarRec, eliminarRec); al eliminar un nodo con dos hijos se copia el sucesor inorden (el menor de la derecha). FrmAlmacen (Swing + Nimbus) dibuja el arbol y resalta el camino de cada busqueda.",
               "abierta": true,
               "baseUrl": "https://github.com/sacijim/portafolio/releases/download/semana14-algoritmos/",
               "archivos": [
                 {
                   "icono": "ZIP",
-                  "titulo": "Codigo Java — proyecto NetBeans AlmacenProductos",
+                  "titulo": "Codigo Java — proyectos NetBeans AlmacenProductos, ExpedientesAcademicos y ExpedientesJuridicos",
                   "subtitulo": "Semana14_sacijim.zip",
                   "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/semana14-algoritmos/Semana14_sacijim.zip",
                   "descargarTexto": "Descargar .zip",
@@ -1200,6 +1200,390 @@
                       "subtitulo": "valorTotal  ·  Valor total del inventario",
                       "alt": "Proyecto 1 (Almacen comercial con BST), imagen M15",
                       "lightboxTitle": "Semana 14 · Proyecto 1 (Almacen comercial con BST) · M15"
+                    }
+                  ]
+                },
+                {
+                  "numero": "02",
+                  "titulo": "Proyecto 2 (Expedientes academicos con BST)",
+                  "tema": "Sistema de gestion de expedientes academicos de estudiantes con arbol binario de busqueda",
+                  "explicacion": "Proyecto NetBeans ExpedientesAcademicos (Modelo/Expediente, DAO/ArbolExpedientes (recursivo), Vista/FrmExpedientes, Vista/PanelArbol, Vista/Principal). Incluye informe tecnico, manual de usuario y una infografia por operacion con el grafico del arbol, la captura real de la ventana, la entrada y salida reales y el codigo explicado linea por linea.",
+                  "metodos": [
+                    "registrar  ·  Registrar un estudiante",
+                    "insertar  ·  Insertar en el arbol (BST)",
+                    "buscar  ·  Buscar por codigo institucional",
+                    "buscarPorDni  ·  Buscar por DNI (complementaria)",
+                    "actualizar  ·  Actualizar un expediente",
+                    "eliminar  ·  Eliminar un expediente",
+                    "inorden  ·  Recorrido inorden",
+                    "preorden  ·  Recorrido preorden",
+                    "postorden  ·  Recorrido postorden",
+                    "ordenAscendente  ·  Orden ascendente por codigo",
+                    "minimo  ·  Estudiante de codigo menor",
+                    "maximo  ·  Estudiante de codigo mayor",
+                    "registrarCalificacion  ·  Registrar calificaciones",
+                    "conPromedio  ·  Promedio de cada estudiante",
+                    "promedioMenorA  ·  Promedio inferior a un valor",
+                    "porCarrera  ·  Reporte por carrera profesional",
+                    "porEstado  ·  Reporte por estado academico",
+                    "getCantidad  ·  Cantidad total de estudiantes",
+                    "altura  ·  Altura y cantidad de nodos"
+                  ],
+                  "items": [
+                    {
+                      "archivo": "02-INF.png",
+                      "titulo": "Informe tecnico",
+                      "subtitulo": "Problema, objetivo, requerimientos, MVC, conclusiones y pruebas",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), informe tecnico",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · Informe tecnico"
+                    },
+                    {
+                      "archivo": "02-MAN.png",
+                      "titulo": "Manual de usuario",
+                      "subtitulo": "Partes de la ventana, como iniciar, paso a paso y mensajes de error",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), manual de usuario",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · Manual de usuario"
+                    },
+                    {
+                      "archivo": "02-M1.png",
+                      "titulo": "Método 1",
+                      "subtitulo": "registrar  ·  Registrar un estudiante",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M1",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M1"
+                    },
+                    {
+                      "archivo": "02-M2.png",
+                      "titulo": "Método 2",
+                      "subtitulo": "insertar  ·  Insertar en el arbol (BST)",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M2",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M2"
+                    },
+                    {
+                      "archivo": "02-M3.png",
+                      "titulo": "Método 3",
+                      "subtitulo": "buscar  ·  Buscar por codigo institucional",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M3",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M3"
+                    },
+                    {
+                      "archivo": "02-M4.png",
+                      "titulo": "Método 4",
+                      "subtitulo": "buscarPorDni  ·  Buscar por DNI (complementaria)",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M4",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M4"
+                    },
+                    {
+                      "archivo": "02-M5.png",
+                      "titulo": "Método 5",
+                      "subtitulo": "actualizar  ·  Actualizar un expediente",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M5",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M5"
+                    },
+                    {
+                      "archivo": "02-M6.png",
+                      "titulo": "Método 6",
+                      "subtitulo": "eliminar  ·  Eliminar un expediente",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M6",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M6"
+                    },
+                    {
+                      "archivo": "02-M7.png",
+                      "titulo": "Método 7",
+                      "subtitulo": "inorden  ·  Recorrido inorden",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M7",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M7"
+                    },
+                    {
+                      "archivo": "02-M8.png",
+                      "titulo": "Método 8",
+                      "subtitulo": "preorden  ·  Recorrido preorden",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M8",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M8"
+                    },
+                    {
+                      "archivo": "02-M9.png",
+                      "titulo": "Método 9",
+                      "subtitulo": "postorden  ·  Recorrido postorden",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M9",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M9"
+                    },
+                    {
+                      "archivo": "02-M10.png",
+                      "titulo": "Método 10",
+                      "subtitulo": "ordenAscendente  ·  Orden ascendente por codigo",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M10",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M10"
+                    },
+                    {
+                      "archivo": "02-M11.png",
+                      "titulo": "Método 11",
+                      "subtitulo": "minimo  ·  Estudiante de codigo menor",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M11",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M11"
+                    },
+                    {
+                      "archivo": "02-M12.png",
+                      "titulo": "Método 12",
+                      "subtitulo": "maximo  ·  Estudiante de codigo mayor",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M12",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M12"
+                    },
+                    {
+                      "archivo": "02-M13.png",
+                      "titulo": "Método 13",
+                      "subtitulo": "registrarCalificacion  ·  Registrar calificaciones",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M13",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M13"
+                    },
+                    {
+                      "archivo": "02-M14.png",
+                      "titulo": "Método 14",
+                      "subtitulo": "conPromedio  ·  Promedio de cada estudiante",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M14",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M14"
+                    },
+                    {
+                      "archivo": "02-M15.png",
+                      "titulo": "Método 15",
+                      "subtitulo": "promedioMenorA  ·  Promedio inferior a un valor",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M15",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M15"
+                    },
+                    {
+                      "archivo": "02-M16.png",
+                      "titulo": "Método 16",
+                      "subtitulo": "porCarrera  ·  Reporte por carrera profesional",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M16",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M16"
+                    },
+                    {
+                      "archivo": "02-M17.png",
+                      "titulo": "Método 17",
+                      "subtitulo": "porEstado  ·  Reporte por estado academico",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M17",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M17"
+                    },
+                    {
+                      "archivo": "02-M18.png",
+                      "titulo": "Método 18",
+                      "subtitulo": "getCantidad  ·  Cantidad total de estudiantes",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M18",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M18"
+                    },
+                    {
+                      "archivo": "02-M19.png",
+                      "titulo": "Método 19",
+                      "subtitulo": "altura  ·  Altura y cantidad de nodos",
+                      "alt": "Proyecto 2 (Expedientes academicos con BST), imagen M19",
+                      "lightboxTitle": "Semana 14 · Proyecto 2 (Expedientes academicos con BST) · M19"
+                    }
+                  ]
+                },
+                {
+                  "numero": "03",
+                  "titulo": "Proyecto 3 (Estudio juridico con BST)",
+                  "tema": "Gestion y seguimiento de denuncias y casos legales de un estudio juridico con arbol binario de busqueda",
+                  "explicacion": "Proyecto NetBeans ExpedientesJuridicos (Modelo/Expediente, Modelo/Cliente, Modelo/Abogado, DAO/ArbolExpedientes (recursivo), Vista/FrmJuridico, Vista/PanelArbol, Vista/Principal). Incluye informe tecnico, manual de usuario y una infografia por operacion con el grafico del arbol, la captura real de la ventana, la entrada y salida reales y el codigo explicado linea por linea.",
+                  "metodos": [
+                    "registrar  ·  Registrar un expediente",
+                    "insertar  ·  Insertar en el arbol (BST)",
+                    "buscar  ·  Buscar un expediente por codigo",
+                    "buscarPorDocumento  ·  Buscar por DNI o RUC del cliente",
+                    "actualizar  ·  Actualizar un expediente",
+                    "eliminar  ·  Eliminar: nodo hoja",
+                    "eliminar  ·  Eliminar: nodo con un hijo",
+                    "eliminar  ·  Eliminar: nodo con dos hijos",
+                    "cambiarEstado  ·  Registrar cambios de estado",
+                    "inorden  ·  Recorrido inorden",
+                    "preorden  ·  Recorrido preorden",
+                    "postorden  ·  Recorrido postorden",
+                    "ordenAscendente  ·  Orden ascendente por codigo",
+                    "minimo  ·  Expediente de codigo menor",
+                    "maximo  ·  Expediente de codigo mayor",
+                    "rango  ·  Expedientes en un rango de codigos",
+                    "audienciasProximas  ·  Audiencias proximas",
+                    "porEstado  ·  Expedientes por estado procesal",
+                    "porAbogado  ·  Expedientes por abogado",
+                    "cantidadPorEstado  ·  Cantidad de expedientes por estado",
+                    "reportePorTipo  ·  Reporte por tipo de proceso",
+                    "altura  ·  Altura y total de expedientes",
+                    "busquedaComplementaria  ·  Busqueda complementaria"
+                  ],
+                  "items": [
+                    {
+                      "archivo": "03-INF.png",
+                      "titulo": "Informe tecnico",
+                      "subtitulo": "Problema, objetivo, requerimientos, MVC, conclusiones y pruebas",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), informe tecnico",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · Informe tecnico"
+                    },
+                    {
+                      "archivo": "03-MAN.png",
+                      "titulo": "Manual de usuario",
+                      "subtitulo": "Partes de la ventana, como iniciar, paso a paso y mensajes de error",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), manual de usuario",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · Manual de usuario"
+                    },
+                    {
+                      "archivo": "03-M1.png",
+                      "titulo": "Método 1",
+                      "subtitulo": "registrar  ·  Registrar un expediente",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M1",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M1"
+                    },
+                    {
+                      "archivo": "03-M2.png",
+                      "titulo": "Método 2",
+                      "subtitulo": "insertar  ·  Insertar en el arbol (BST)",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M2",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M2"
+                    },
+                    {
+                      "archivo": "03-M3.png",
+                      "titulo": "Método 3",
+                      "subtitulo": "buscar  ·  Buscar un expediente por codigo",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M3",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M3"
+                    },
+                    {
+                      "archivo": "03-M4.png",
+                      "titulo": "Método 4",
+                      "subtitulo": "buscarPorDocumento  ·  Buscar por DNI o RUC del cliente",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M4",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M4"
+                    },
+                    {
+                      "archivo": "03-M5.png",
+                      "titulo": "Método 5",
+                      "subtitulo": "actualizar  ·  Actualizar un expediente",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M5",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M5"
+                    },
+                    {
+                      "archivo": "03-M6.png",
+                      "titulo": "Método 6",
+                      "subtitulo": "eliminar  ·  Eliminar: nodo hoja",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M6",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M6"
+                    },
+                    {
+                      "archivo": "03-M7.png",
+                      "titulo": "Método 7",
+                      "subtitulo": "eliminar  ·  Eliminar: nodo con un hijo",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M7",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M7"
+                    },
+                    {
+                      "archivo": "03-M8.png",
+                      "titulo": "Método 8",
+                      "subtitulo": "eliminar  ·  Eliminar: nodo con dos hijos",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M8",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M8"
+                    },
+                    {
+                      "archivo": "03-M9.png",
+                      "titulo": "Método 9",
+                      "subtitulo": "cambiarEstado  ·  Registrar cambios de estado",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M9",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M9"
+                    },
+                    {
+                      "archivo": "03-M10.png",
+                      "titulo": "Método 10",
+                      "subtitulo": "inorden  ·  Recorrido inorden",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M10",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M10"
+                    },
+                    {
+                      "archivo": "03-M11.png",
+                      "titulo": "Método 11",
+                      "subtitulo": "preorden  ·  Recorrido preorden",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M11",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M11"
+                    },
+                    {
+                      "archivo": "03-M12.png",
+                      "titulo": "Método 12",
+                      "subtitulo": "postorden  ·  Recorrido postorden",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M12",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M12"
+                    },
+                    {
+                      "archivo": "03-M13.png",
+                      "titulo": "Método 13",
+                      "subtitulo": "ordenAscendente  ·  Orden ascendente por codigo",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M13",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M13"
+                    },
+                    {
+                      "archivo": "03-M14.png",
+                      "titulo": "Método 14",
+                      "subtitulo": "minimo  ·  Expediente de codigo menor",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M14",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M14"
+                    },
+                    {
+                      "archivo": "03-M15.png",
+                      "titulo": "Método 15",
+                      "subtitulo": "maximo  ·  Expediente de codigo mayor",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M15",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M15"
+                    },
+                    {
+                      "archivo": "03-M16.png",
+                      "titulo": "Método 16",
+                      "subtitulo": "rango  ·  Expedientes en un rango de codigos",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M16",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M16"
+                    },
+                    {
+                      "archivo": "03-M17.png",
+                      "titulo": "Método 17",
+                      "subtitulo": "audienciasProximas  ·  Audiencias proximas",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M17",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M17"
+                    },
+                    {
+                      "archivo": "03-M18.png",
+                      "titulo": "Método 18",
+                      "subtitulo": "porEstado  ·  Expedientes por estado procesal",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M18",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M18"
+                    },
+                    {
+                      "archivo": "03-M19.png",
+                      "titulo": "Método 19",
+                      "subtitulo": "porAbogado  ·  Expedientes por abogado",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M19",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M19"
+                    },
+                    {
+                      "archivo": "03-M20.png",
+                      "titulo": "Método 20",
+                      "subtitulo": "cantidadPorEstado  ·  Cantidad de expedientes por estado",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M20",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M20"
+                    },
+                    {
+                      "archivo": "03-M21.png",
+                      "titulo": "Método 21",
+                      "subtitulo": "reportePorTipo  ·  Reporte por tipo de proceso",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M21",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M21"
+                    },
+                    {
+                      "archivo": "03-M22.png",
+                      "titulo": "Método 22",
+                      "subtitulo": "altura  ·  Altura y total de expedientes",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M22",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M22"
+                    },
+                    {
+                      "archivo": "03-M23.png",
+                      "titulo": "Método 23",
+                      "subtitulo": "busquedaComplementaria  ·  Busqueda complementaria",
+                      "alt": "Proyecto 3 (Estudio juridico con BST), imagen M23",
+                      "lightboxTitle": "Semana 14 · Proyecto 3 (Estudio juridico con BST) · M23"
                     }
                   ]
                 }
