@@ -2196,6 +2196,35 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "u4-semana-16",
+              "numero": 16,
+              "badge": "Semana 16",
+              "titulo": "Tema: Metodos de ordenamiento de datos con Java",
+              "tema": "Modulo 1 (ordenar, arreglos, comparar e intercambiar) y Bubble Sort con simulacion interactiva",
+              "descripcion": "Entregas de la semana: simulacion interactiva linea por linea de los 4 programas de la guia y el codigo fuente en NetBeans.",
+              "resumenChatbot": "Semana 16 de Algoritmos (guia \"Semana 15 - Metodos de ordenamiento de datos utilizando Java\"): Modulo 1 fundamentos del ordenamiento (leccion 1.1 que es ordenar, 1.2 arreglos y como recorrerlos, 1.3 comparar, intercambiar con variable auxiliar y organizar) y Modulo 2 leccion 2.1 Bubble Sort. Proyecto NetBeans OrdenamientoDatos con las clases que pide la guia: RegistroCalificaciones (registro de 5 notas y reto mayor/menor sin ordenar), SistemaNotas (crear, recorrer con .length, modificar la nota del tercer estudiante y reto), SistemaIntercambio (comparar posiciones 0 y 1, intercambiar con temporal, metodo intercambiar para las posiciones 2 y 3 y reto comparar dos numeros) y SistemaOrdenamiento (Bubble Sort de 10 notas: ascendente mostrando cada pasada, descendente, metodos mostrarNotas, ordenarAscendente y ordenarDescendente y reto del Bubble Sort optimizado con una variable booleana que se detiene cuando una pasada no hace intercambios), mas un menu de consola. En el portafolio hay una simulacion interactiva linea por linea: cada paso es una linea que Java ejecuto de verdad (trazada con el depurador de la JVM), con la linea resaltada, las variables, el arreglo con las casillas que se comparan o se escriben, la pila de llamadas, la consola y una explicacion con los valores reales. Version sacijim Java 11 con los valores de la guia, codigo en Semana16_sacijim.zip.",
+              "explicacionTecnica": "Version sacijim Java 11: los valores exactos de la guia (14, 18, 11, 20, 15; 12, 16, 9, 18, 14; 17, 10, 15, 8, 19; 14, 18, 11, 20, 9, 16, 13, 15, 8, 19), Bubble Sort con dos for y la variable auxiliar, y la version optimizada con boolean intercambio y break.",
+              "abierta": true,
+              "baseUrl": "https://github.com/sacijim/portafolio/releases/download/semana16-algoritmos/",
+              "archivos": [
+                {
+                  "icono": "SIM",
+                  "titulo": "Simulacion linea por linea (interactiva)",
+                  "subtitulo": "Los 4 programas paso a paso: codigo, memoria, consola y explicacion con los valores reales",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/index.html",
+                  "verTexto": "Abrir simulacion"
+                },
+                {
+                  "icono": "ZIP",
+                  "titulo": "Codigo Java — proyecto NetBeans OrdenamientoDatos",
+                  "subtitulo": "Semana16_sacijim.zip",
+                  "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/semana16-algoritmos/Semana16_sacijim.zip",
+                  "descargarTexto": "Descargar .zip",
+                  "descargarNombre": "Semana16_sacijim.zip"
+                }
+              ]
             }
           ]
         },
