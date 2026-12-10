@@ -2203,18 +2203,39 @@
               "badge": "Semana 16",
               "titulo": "Tema: Metodos de ordenamiento de datos con Java",
               "tema": "Modulo 1 (ordenar, arreglos, comparar e intercambiar) y Bubble Sort con simulacion interactiva",
-              "descripcion": "Entregas de la semana: simulacion interactiva linea por linea de los 4 programas de la guia y el codigo fuente en NetBeans.",
-              "resumenChatbot": "Semana 16 de Algoritmos (guia \"Semana 15 - Metodos de ordenamiento de datos utilizando Java\"): Modulo 1 fundamentos del ordenamiento (leccion 1.1 que es ordenar, 1.2 arreglos y como recorrerlos, 1.3 comparar, intercambiar con variable auxiliar y organizar) y Modulo 2 leccion 2.1 Bubble Sort. Proyecto NetBeans OrdenamientoDatos con las clases que pide la guia: RegistroCalificaciones (registro de 5 notas y reto mayor/menor sin ordenar), SistemaNotas (crear, recorrer con .length, modificar la nota del tercer estudiante y reto), SistemaIntercambio (comparar posiciones 0 y 1, intercambiar con temporal, metodo intercambiar para las posiciones 2 y 3 y reto comparar dos numeros) y SistemaOrdenamiento (Bubble Sort de 10 notas: ascendente mostrando cada pasada, descendente, metodos mostrarNotas, ordenarAscendente y ordenarDescendente y reto del Bubble Sort optimizado con una variable booleana que se detiene cuando una pasada no hace intercambios), mas un menu de consola. En el portafolio hay una simulacion interactiva linea por linea: cada paso es una linea que Java ejecuto de verdad (trazada con el depurador de la JVM), con la linea resaltada, las variables, el arreglo con las casillas que se comparan o se escriben, la pila de llamadas, la consola y una explicacion con los valores reales. Version sacijim Java 11 con los valores de la guia, codigo en Semana16_sacijim.zip.",
+              "descripcion": "Entregas de la semana: 4 simulaciones animadas linea por linea (una por programa de la guia) y el codigo fuente en NetBeans.",
+              "resumenChatbot": "Semana 16 de Algoritmos (guia \"Semana 15 - Metodos de ordenamiento de datos utilizando Java\"): Modulo 1 fundamentos del ordenamiento (leccion 1.1 que es ordenar, 1.2 arreglos y como recorrerlos, 1.3 comparar, intercambiar con variable auxiliar y organizar) y Modulo 2 leccion 2.1 Bubble Sort. Proyecto NetBeans OrdenamientoDatos solo con las clases que pide la guia: RegistroCalificaciones (registro de 5 notas y reto mayor/menor sin ordenar), SistemaNotas (crear, recorrer con .length, modificar la nota del tercer estudiante y reto), SistemaIntercambio (comparar posiciones 0 y 1, intercambiar con temporal, metodo intercambiar para las posiciones 2 y 3 y reto comparar dos numeros) y SistemaOrdenamiento (Bubble Sort de 10 notas: ascendente mostrando cada pasada, descendente, metodos mostrarNotas, ordenarAscendente y ordenarDescendente y reto del Bubble Sort optimizado con una variable booleana que se detiene cuando una pasada no hace intercambios); cada clase se ejecuta con Shift+F6. En el portafolio hay 4 simulaciones animadas (una por programa): barras con una pinza que toma los elementos que se comparan, el intercambio con la variable auxiliar en 3 pasos (la barra sube a auxiliar, la vecina se desliza, la guardada baja), contadores de comparaciones e intercambios, el codigo con la linea que se ejecuta y la comparacion evaluada al costado, las variables, la consola y una explicacion de cada linea. Cada paso es una linea que Java ejecuto de verdad (trazada con el depurador de la JVM). Version sacijim Java 11 con los valores de la guia, codigo en Semana16_sacijim.zip.",
               "explicacionTecnica": "Version sacijim Java 11: los valores exactos de la guia (14, 18, 11, 20, 15; 12, 16, 9, 18, 14; 17, 10, 15, 8, 19; 14, 18, 11, 20, 9, 16, 13, 15, 8, 19), Bubble Sort con dos for y la variable auxiliar, y la version optimizada con boolean intercambio y break.",
               "abierta": true,
               "baseUrl": "https://github.com/sacijim/portafolio/releases/download/semana16-algoritmos/",
               "archivos": [
                 {
                   "icono": "SIM",
-                  "titulo": "Simulacion linea por linea (interactiva)",
-                  "subtitulo": "Los 4 programas paso a paso: codigo, memoria, consola y explicacion con los valores reales",
-                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/index.html",
-                  "verTexto": "Abrir simulacion"
+                  "titulo": "Simulacion 1.1 · Registro de calificaciones",
+                  "subtitulo": "Recorre el arreglo con for y halla la nota mas alta y la mas baja",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/registro.html",
+                  "verTexto": "Ver simulacion"
+                },
+                {
+                  "icono": "SIM",
+                  "titulo": "Simulacion 1.2 · Sistema de notas",
+                  "subtitulo": "Indices, .length y la modificacion de la nota del tercer estudiante",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/notas.html",
+                  "verTexto": "Ver simulacion"
+                },
+                {
+                  "icono": "SIM",
+                  "titulo": "Simulacion 1.3 · Comparar e intercambiar",
+                  "subtitulo": "La variable auxiliar en accion: guardar, copiar y completar el intercambio",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/intercambio.html",
+                  "verTexto": "Ver simulacion"
+                },
+                {
+                  "icono": "SIM",
+                  "titulo": "Simulacion 2.1 · Bubble Sort",
+                  "subtitulo": "Ascendente pasada por pasada, descendente y la version optimizada",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/burbuja.html",
+                  "verTexto": "Ver simulacion"
                 },
                 {
                   "icono": "ZIP",

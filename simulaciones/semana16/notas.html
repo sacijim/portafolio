@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema De Notas · Simulación</title>
+<style>
+:root{
+  --bg:#FFF4F9; --grid:rgba(200,80,138,.07); --panel:#FFFFFF; --borde:#F1CFE0; --txt:#4A2E45; --suave:#9A7A90; --titulo:#7A1F52; --sub:#C8508A;
+  --barra:#F7E3EE; --barrab:#E3B5CB; --num:#7A1F52; --cmp:#FFE7A3; --cmpb:#E0A100; --rojo:#F28AA6; --rojob:#D23A6A; --verde:#BFEBD3; --verdeb:#2E9E6A;
+  --pinza:#B07AA0; --riel:#E3B5CB; --code:#FFFFFF; --codeTxt:#5A3A52; --linea:#FCE3EE; --lineab:#C8508A; --nlin:#D3B2C4;
+  --kw:#A3245E; --st:#2E8B57; --nu:#D9822B; --cm:#B39AAD; --nota:#C8508A; --cap:#7A1F52; --cons:#FFF9FC;
+  --mono:'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace; --sans:'Montserrat','Segoe UI',system-ui,sans-serif;
+}
+[data-tema="oscuro"]{
+  --bg:#161A22; --grid:rgba(255,255,255,.035); --panel:#1E2430; --borde:#2E3646; --txt:#C9D1DC; --suave:#7B8496; --titulo:#F3F5F8; --sub:#7C86A0;
+  --barra:#3A4256; --barrab:#59627A; --num:#E6EAF0; --cmp:#5A4A20; --cmpb:#F2C14E; --rojo:#D9546A; --rojob:#FF8095; --verde:#3E9A62; --verdeb:#7CE3A1;
+  --pinza:#9AA3B8; --riel:#4A5266; --code:#1E2430; --codeTxt:#C9D1DC; --linea:#2E3646; --lineab:#F2C14E; --nlin:#566078;
+  --kw:#C792EA; --st:#C3E88D; --nu:#F78C6C; --cm:#5F6B85; --nota:#F2C14E; --cap:#D7DCE4; --cons:#12161E;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:var(--sans)}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;
+  padding:18px 0 120px}
+.wrap{max-width:460px;margin:0 auto;padding:0 14px}
+h1{font-size:clamp(28px,8vw,36px);font-weight:900;letter-spacing:.5px;text-align:center;margin:6px 0 0;color:var(--titulo)}
+.sub{text-align:center;font-size:12px;letter-spacing:2px;color:var(--sub);font-weight:700;margin-top:2px;min-height:16px}
+.cont{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}
+.cont div{display:flex;align-items:center;gap:14px;border:1px solid var(--borde);background:var(--panel);border-radius:6px;padding:5px 10px;font-size:10.5px;letter-spacing:1px;color:var(--suave);font-weight:700}
+.cont b{font-family:var(--mono);font-size:15px;color:var(--nota);min-width:18px;text-align:right}
+/* escenario */
+.esc{position:relative;height:290px;margin-top:6px}
+.riel{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--riel);border-radius:2px}
+.carro{position:absolute;top:5px;width:26px;height:14px;border-radius:5px;background:var(--panel);border:2px solid var(--pinza);transform:translateX(-50%);transition:left .35s ease;z-index:3}
+.carro::after{content:'';position:absolute;left:50%;top:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--rojob)}
+.pata{position:absolute;height:3px;background:var(--pinza);transform-origin:0 50%;border-radius:2px;transition:all .35s ease;z-index:2}
+.pad{position:absolute;width:26px;height:8px;border-radius:3px;background:var(--panel);border:2px solid var(--pinza);transform:translateX(-50%);transition:all .35s ease;z-index:3}
+.base{position:absolute;left:0;right:0;bottom:22px;height:2px;background:var(--riel)}
+.bar{position:absolute;bottom:24px;left:0;border-radius:5px 5px 3px 3px;background:var(--barra);border:2px solid var(--barrab);display:flex;align-items:flex-end;justify-content:center;
+  transition:transform .38s cubic-bezier(.3,.9,.4,1),height .38s,background .25s,border-color .25s,opacity .25s;will-change:transform}
+.bar span{font-family:var(--mono);font-weight:800;font-size:clamp(12px,3.4vw,15px);color:var(--num);padding-bottom:5px}
+.bar.cmp{background:var(--cmp);border-color:var(--cmpb)}
+.bar.rojo{background:var(--rojo);border-color:var(--rojob)}
+.bar.rojo span{color:#fff}
+.bar.ok{background:var(--verde);border-color:var(--verdeb);box-shadow:0 3px 0 -1px var(--verdeb)}
+[data-tema="claro"] .bar.ok span{color:#1F6B47}
+.bar.aux{background:var(--rojo);border-color:var(--rojob)}
+.bar.aux span{color:#fff}
+.bar.aux::before{content:attr(data-nom);position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-90deg);transform-origin:center;font-family:var(--mono);font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;opacity:.95;margin-top:18px}
+.fant{position:absolute;bottom:24px;border:2px dashed var(--barrab);border-radius:5px;display:flex;align-items:flex-end;justify-content:center;opacity:.75;transition:opacity .2s}
+.fant span{font-family:var(--mono);font-size:12px;color:var(--suave);padding-bottom:5px}
+.ix{position:absolute;bottom:3px;font-family:var(--mono);font-size:10px;color:var(--suave);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.ix b{color:var(--nota)}
+/* codigo */
+.ed{margin-top:14px;background:var(--code);border:1px solid var(--borde);border-radius:8px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.ed .top{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--borde)}
+.ed .top i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ed .top span{margin-left:6px;font-family:var(--mono);font-size:10.5px;background:var(--linea);padding:2px 9px;border-radius:4px;color:var(--codeTxt)}
+.lin{font-family:var(--mono);font-size:clamp(10.5px,2.9vw,12.2px);line-height:1.62;padding:6px 0;max-height:330px;overflow:hidden;position:relative}
+.lin div{display:flex;white-space:pre;color:var(--codeTxt);border-left:3px solid transparent;padding-right:8px}
+.lin div i{flex:0 0 2.6em;text-align:right;padding-right:10px;color:var(--nlin);font-style:normal}
+.lin div span.c{flex:1;overflow:hidden;text-overflow:ellipsis}
+.lin div.act{background:var(--linea);border-left-color:var(--lineab)}
+.lin div.act i{color:var(--lineab)}
+.lin div em{font-style:normal;color:var(--nota);font-weight:800;padding-left:10px;white-space:nowrap}
+.kw{color:var(--kw)}.st{color:var(--st)}.nu{color:var(--nu)}.cm{color:var(--cm);font-style:italic}
+.est{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;border-top:1px solid var(--borde);padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--suave)}
+.est b{color:var(--txt);font-weight:700}
+.cap{margin:16px 0 0;text-align:center;font-family:var(--mono);font-size:12.5px;letter-spacing:1.3px;color:var(--cap);font-weight:700;min-height:34px;line-height:1.4}
+.det{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--txt);background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:9px 12px}
+.det code{font-family:var(--mono);font-size:.9em;color:var(--kw)}
+.det .out{font-family:var(--mono);background:var(--cons);padding:0 5px;border-radius:4px;white-space:pre-wrap}
+.det small{display:block;font-family:var(--mono);color:var(--suave);font-size:10.5px;margin-bottom:3px;letter-spacing:.5px}
+.sal{margin-top:10px;background:var(--cons);border:1px solid var(--borde);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.5;white-space:pre-wrap;min-height:72px;max-height:110px;overflow:hidden;color:var(--txt)}
+.sal .nuevo{background:var(--nota);color:#1b1200;border-radius:3px}
+.sal small{display:block;font-size:9.5px;letter-spacing:1.5px;color:var(--suave);margin-bottom:2px}
+.marca{text-align:right;margin-top:14px;font-weight:800;font-size:13px;color:var(--titulo);opacity:.8}
+.otras{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.otras a{font-size:11.5px;font-weight:700;text-decoration:none;color:var(--sub);border:1px solid var(--borde);border-radius:999px;padding:4px 10px;background:var(--panel)}
+.otras a.on{color:var(--panel);background:var(--sub);border-color:var(--sub)}
+/* controles */
+.ctrl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 20px));background:var(--panel);border:1px solid var(--borde);
+  border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 10px;display:grid;grid-template-columns:auto auto auto 1fr auto;gap:6px;align-items:center;z-index:5}
+.ctrl button{font:inherit;font-size:15px;width:38px;height:36px;border-radius:9px;border:1px solid var(--borde);background:var(--bg);color:var(--txt);cursor:pointer}
+.ctrl button.p{background:var(--sub);border-color:var(--sub);color:#fff;width:46px}
+[data-tema="oscuro"] .ctrl button.p{background:var(--nota);border-color:var(--nota);color:#1b1200}
+.ctrl input{width:100%;accent-color:var(--sub)}
+.ctrl .vel{font:inherit;font-size:11px;font-weight:800;width:auto;padding:0 8px}
+.ctrl .num{grid-column:1/-1;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--suave)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="tit"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="cont"><div>COMPARACIONES <b id="nc">0</b></div><div>INTERCAMBIOS <b id="ni">0</b></div></div>
+  <div class="esc" id="esc"><div class="riel"></div><div class="base"></div></div>
+  <div class="ed"><div class="top"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span id="arch"></span></div>
+    <div class="lin" id="lin"></div><div class="est" id="est"></div></div>
+  <div class="cap" id="cap"></div>
+  <div class="det" id="det"></div>
+  <div class="sal" id="sal"></div>
+  <div class="otras" id="otras"></div>
+  <div class="marca" id="marca"></div>
+</div>
+<div class="ctrl">
+  <button id="bAnt" title="Paso anterior">◀</button><button id="bPlay" class="p" title="Reproducir / pausar">▶</button><button id="bSig" title="Paso siguiente">▶︎</button>
+  <input type="range" id="rng" min="0" value="0" aria-label="Paso"><button id="bVel" class="vel" title="Velocidad">1x</button>
+  <div class="num"><span id="pasoTxt"></span><span id="linTxt"></span></div>
+</div>
+<script>
+const D = {"programa":{"clase":"SistemaNotas","titulo":"SISTEMA DE NOTAS","sub":"LECCIÓN 1.2 · ÍNDICES Y .LENGTH","fuente":"package Ejercicios;\n\n/**\n * Leccion 1.2 - Ejercicio: Sistema de administracion de notas de estudiantes.\n * Parte A: crear el arreglo. Parte B: recorrerlo. Parte C: modificar un elemento.\n * Reto adicional: la calificacion mas alta y la mas baja sin ordenar.\n */\npublic class SistemaNotas {\n\n    public static void main(String[] args) {\n        // Parte A. Creacion del arreglo\n        int[] notas = {12, 16, 9, 18, 14};\n\n        System.out.println(\"SISTEMA DE ADMINISTRACION DE NOTAS\");\n\n        // Parte B. Recorrido del arreglo\n        System.out.println(\"\\nCantidad de estudiantes: \" + notas.length);\n        System.out.println(\"\\nCALIFICACIONES INICIALES\");\n        mostrarNotas(notas);\n\n        // Parte C. Modificacion de elementos (tercer estudiante = indice 2)\n        System.out.println(\"\\nMODIFICANDO CALIFICACION...\");\n        notas[2] = 15;\n\n        System.out.println(\"\\nCALIFICACIONES ACTUALIZADAS\");\n        mostrarNotas(notas);\n\n        // Reto adicional: mayor y menor sin ordenar\n        int mayor = notas[0];\n        int menor = notas[0];\n        for (int i = 1; i < notas.length; i++) {\n            if (notas[i] > mayor) {\n                mayor = notas[i];\n            }\n            if (notas[i] < menor) {\n                menor = notas[i];\n            }\n        }\n        System.out.println(\"\\nCalificacion mas alta: \" + mayor);\n        System.out.println(\"Calificacion mas baja: \" + menor);\n    }\n\n    public static void mostrarNotas(int[] notas) {\n        for (int i = 0; i < notas.length; i++) {\n            System.out.println(\"Posicion \" + i + \": \" + notas[i]);\n        }\n    }\n}","pasos":[{"l":12,"m":"main","p":["main"],"v":{"notas":[12,16,9,18,14]},"o":"","t":"Crea el arreglo <code>notas</code> con los valores <b>12, 16, 9, 18, 14</b>: 5 elementos, índices 0 a 4.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"","cap":"CREA EL ARREGLO"},{"l":14,"m":"main","p":["main"],"v":{"notas":[12,16,9,18,14]},"o":"SISTEMA DE ADMINISTRACION DE NOTAS\n","t":"Imprime en la consola: <span class=\"out\">SISTEMA DE ADMINISTRACION DE NOTAS⏎</span>","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"SISTEMA DE ADMINISTRAC…\"","cap":"IMPRIME: SISTEMA DE ADMINISTRACION DE NOTAS"},{"l":17,"m":"main","p":["main"],"v":{"notas":[12,16,9,18,14]},"o":"\nCantidad de estudiantes: 5\n","t":"Imprime en la consola: <span class=\"out\">⏎Cantidad de estudiantes: 5⏎</span>","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"Cantidad de estudiante…\"","cap":"IMPRIME: CANTIDAD DE ESTUDIANTES: 5"},{"l":18,"m":"main","p":["main"],"v":{"notas":[12,16,9,18,14]},"o":"\nCALIFICACIONES INICIALES\n","t":"Imprime en la consola: <span class=\"out\">⏎CALIFICACIONES INICIALES⏎</span>","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"CALIFICACIONES INICIAL…\"","cap":"IMPRIME: CALIFICACIONES INICIALES"},{"l":19,"m":"main","p":["main"],"v":{"notas":[12,16,9,18,14]},"o":"","t":"Llama al método <code>mostrarNotas(notas)</code>: la ejecución salta a ese método.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"→ mostrarNotas()","cap":""},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":0},"o":"","t":"Empieza el for: <code>i = 0</code>. Comprueba <code>i &lt; notas.length</code> → 0 &lt; 5 → <b>verdadero</b>; entra a la primera vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"i = 0  ✓","cap":"RECORRE EL ARREGLO: i = 0"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":0},"o":"Posicion 0: 12\n","t":"Imprime en la consola: <span class=\"out\">Posicion 0: 12⏎</span>","c":[],"e":[],"r":[0],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"Posicion 0: 12\"","cap":"LEE NOTAS[0] = 12"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":1},"o":"","t":"Termina la vuelta con i = 0: <code>i++</code> → i = <b>1</b>. Comprueba <code>i &lt; notas.length</code> → 1 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"i = 1  ✓","cap":"RECORRE EL ARREGLO: i = 1"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":1},"o":"Posicion 1: 16\n","t":"Imprime en la consola: <span class=\"out\">Posicion 1: 16⏎</span>","c":[],"e":[],"r":[1],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"Posicion 1: 16\"","cap":"LEE NOTAS[1] = 16"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":2},"o":"","t":"Termina la vuelta con i = 1: <code>i++</code> → i = <b>2</b>. Comprueba <code>i &lt; notas.length</code> → 2 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"i = 2  ✓","cap":"RECORRE EL ARREGLO: i = 2"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":2},"o":"Posicion 2: 9\n","t":"Imprime en la consola: <span class=\"out\">Posicion 2: 9⏎</span>","c":[],"e":[],"r":[2],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"Posicion 2: 9\"","cap":"LEE NOTAS[2] = 9"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":3},"o":"","t":"Termina la vuelta con i = 2: <code>i++</code> → i = <b>3</b>. Comprueba <code>i &lt; notas.length</code> → 3 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"i = 3  ✓","cap":"RECORRE EL ARREGLO: i = 3"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":3},"o":"Posicion 3: 18\n","t":"Imprime en la consola: <span class=\"out\">Posicion 3: 18⏎</span>","c":[],"e":[],"r":[3],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"Posicion 3: 18\"","cap":"LEE NOTAS[3] = 18"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":4},"o":"","t":"Termina la vuelta con i = 3: <code>i++</code> → i = <b>4</b>. Comprueba <code>i &lt; notas.length</code> → 4 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"i = 4  ✓","cap":"RECORRE EL ARREGLO: i = 4"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14],"i":4},"o":"Posicion 4: 14\n","t":"Imprime en la consola: <span class=\"out\">Posicion 4: 14⏎</span>","c":[],"e":[],"r":[4],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"Posicion 4: 14\"","cap":"LEE NOTAS[4] = 14"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14]},"o":"","t":"Termina la vuelta con i = 4: <code>i++</code> → i = <b>5</b>. Comprueba <code>i &lt; notas.length</code> → 5 &lt; 5 → <b>falso</b>; sale del for.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"i = 5  ✗ sale","cap":"TERMINA EL RECORRIDO"},{"l":47,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,9,18,14]},"o":"","t":"Termina <code>mostrarNotas()</code> y regresa a quien lo llamó.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"","cap":""},{"l":22,"m":"main","p":["main"],"v":{"notas":[12,16,9,18,14]},"o":"\nMODIFICANDO CALIFICACION...\n","t":"Imprime en la consola: <span class=\"out\">⏎MODIFICANDO CALIFICACION...⏎</span>","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,2,3,4],"val":[12,16,9,18,14],"g":[]},"aux":null,"n":"\"MODIFICANDO CALIFICACI…\"","cap":"IMPRIME: MODIFICANDO CALIFICACION..."},{"l":23,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14]},"o":"","t":"Parte C: el tercer estudiante está en el índice 2 (los índices empiezan en 0). Guarda <b>15</b> en <code>notas[2]</code>. Antes había 9; ahora <code>notas</code> = [12, 16, 15, 18, 14].","c":[],"e":[2],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"notas[2] = 15","cap":"NOTAS[2] AHORA VALE 15"},{"l":25,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14]},"o":"\nCALIFICACIONES ACTUALIZADAS\n","t":"Imprime en la consola: <span class=\"out\">⏎CALIFICACIONES ACTUALIZADAS⏎</span>","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"\"CALIFICACIONES ACTUALI…\"","cap":"IMPRIME: CALIFICACIONES ACTUALIZADAS"},{"l":26,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14]},"o":"","t":"Llama al método <code>mostrarNotas(notas)</code>: la ejecución salta a ese método.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"→ mostrarNotas()","cap":""},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":0},"o":"","t":"Empieza el for: <code>i = 0</code>. Comprueba <code>i &lt; notas.length</code> → 0 &lt; 5 → <b>verdadero</b>; entra a la primera vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"i = 0  ✓","cap":"RECORRE EL ARREGLO: i = 0"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":0},"o":"Posicion 0: 12\n","t":"Imprime en la consola: <span class=\"out\">Posicion 0: 12⏎</span>","c":[],"e":[],"r":[0],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"\"Posicion 0: 12\"","cap":"LEE NOTAS[0] = 12"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":1},"o":"","t":"Termina la vuelta con i = 0: <code>i++</code> → i = <b>1</b>. Comprueba <code>i &lt; notas.length</code> → 1 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"i = 1  ✓","cap":"RECORRE EL ARREGLO: i = 1"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":1},"o":"Posicion 1: 16\n","t":"Imprime en la consola: <span class=\"out\">Posicion 1: 16⏎</span>","c":[],"e":[],"r":[1],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"\"Posicion 1: 16\"","cap":"LEE NOTAS[1] = 16"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":2},"o":"","t":"Termina la vuelta con i = 1: <code>i++</code> → i = <b>2</b>. Comprueba <code>i &lt; notas.length</code> → 2 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"i = 2  ✓","cap":"RECORRE EL ARREGLO: i = 2"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":2},"o":"Posicion 2: 15\n","t":"Imprime en la consola: <span class=\"out\">Posicion 2: 15⏎</span>","c":[],"e":[],"r":[2],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"\"Posicion 2: 15\"","cap":"LEE NOTAS[2] = 15"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":3},"o":"","t":"Termina la vuelta con i = 2: <code>i++</code> → i = <b>3</b>. Comprueba <code>i &lt; notas.length</code> → 3 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"i = 3  ✓","cap":"RECORRE EL ARREGLO: i = 3"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":3},"o":"Posicion 3: 18\n","t":"Imprime en la consola: <span class=\"out\">Posicion 3: 18⏎</span>","c":[],"e":[],"r":[3],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"\"Posicion 3: 18\"","cap":"LEE NOTAS[3] = 18"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":4},"o":"","t":"Termina la vuelta con i = 3: <code>i++</code> → i = <b>4</b>. Comprueba <code>i &lt; notas.length</code> → 4 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"i = 4  ✓","cap":"RECORRE EL ARREGLO: i = 4"},{"l":45,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14],"i":4},"o":"Posicion 4: 14\n","t":"Imprime en la consola: <span class=\"out\">Posicion 4: 14⏎</span>","c":[],"e":[],"r":[4],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"\"Posicion 4: 14\"","cap":"LEE NOTAS[4] = 14"},{"l":44,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14]},"o":"","t":"Termina la vuelta con i = 4: <code>i++</code> → i = <b>5</b>. Comprueba <code>i &lt; notas.length</code> → 5 &lt; 5 → <b>falso</b>; sale del for.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"i = 5  ✗ sale","cap":"TERMINA EL RECORRIDO"},{"l":47,"m":"mostrarNotas","p":["main","mostrarNotas"],"v":{"notas":[12,16,15,18,14]},"o":"","t":"Termina <code>mostrarNotas()</code> y regresa a quien lo llamó.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[]},"aux":null,"n":"","cap":""},{"l":29,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":12},"o":"","t":"Volvió de <code>mostrarNotas()</code>. Declara <code>mayor</code> = <code>notas[0]</code> → <b>12</b>.","c":[],"e":[],"r":[0],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"mayor"},"n":"mayor = 12","cap":"GUARDA 12 EN MAYOR PARA NO PERDERLO"},{"l":30,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":12,"menor":12},"o":"","t":"Declara <code>menor</code> = <code>notas[0]</code> → <b>12</b>.","c":[],"e":[],"r":[0],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"menor = 12","cap":"GUARDA 12 EN MENOR PARA NO PERDERLO"},{"l":31,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":12,"menor":12,"i":1},"o":"","t":"Empieza el for: <code>i = 1</code>. Comprueba <code>i &lt; notas.length</code> → 1 &lt; 5 → <b>verdadero</b>; entra a la primera vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"i = 1  ✓","cap":"RECORRE EL ARREGLO: i = 1"},{"l":32,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":12,"menor":12,"i":1},"o":"","t":"Evalúa <code>notas[i] &gt; mayor</code> → 16 &gt; 12 → <b>verdadero</b>. Entra al bloque.","c":[1],"e":[],"r":[],"ok":[],"nc":1,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"16 > 12  ✓","cap":"COMPARA 16: VERDADERO"},{"l":33,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":16,"menor":12,"i":1},"o":"","t":"Actualiza <code>mayor</code> = <code>notas[i]</code> → <b>16</b>. (antes valía 12)","c":[],"e":[],"r":[1],"ok":[],"nc":1,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"mayor = 16","cap":"LEE NOTAS[1] = 16"},{"l":35,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":16,"menor":12,"i":1},"o":"","t":"Evalúa <code>notas[i] &lt; menor</code> → 16 &lt; 12 → <b>falso</b>. No entra al bloque.","c":[1],"e":[],"r":[],"ok":[],"nc":2,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"16 < 12  ✗","cap":"COMPARA 16: FALSO"},{"l":31,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":16,"menor":12,"i":2},"o":"","t":"Termina la vuelta con i = 1: <code>i++</code> → i = <b>2</b>. Comprueba <code>i &lt; notas.length</code> → 2 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":2,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"i = 2  ✓","cap":"RECORRE EL ARREGLO: i = 2"},{"l":32,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":16,"menor":12,"i":2},"o":"","t":"Evalúa <code>notas[i] &gt; mayor</code> → 15 &gt; 16 → <b>falso</b>. No entra al bloque.","c":[2],"e":[],"r":[],"ok":[],"nc":3,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"15 > 16  ✗","cap":"COMPARA 15: FALSO"},{"l":35,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":16,"menor":12,"i":2},"o":"","t":"Evalúa <code>notas[i] &lt; menor</code> → 15 &lt; 12 → <b>falso</b>. No entra al bloque.","c":[2],"e":[],"r":[],"ok":[],"nc":4,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"15 < 12  ✗","cap":"COMPARA 15: FALSO"},{"l":31,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":16,"menor":12,"i":3},"o":"","t":"Termina la vuelta con i = 2: <code>i++</code> → i = <b>3</b>. Comprueba <code>i &lt; notas.length</code> → 3 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":4,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"i = 3  ✓","cap":"RECORRE EL ARREGLO: i = 3"},{"l":32,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":16,"menor":12,"i":3},"o":"","t":"Evalúa <code>notas[i] &gt; mayor</code> → 18 &gt; 16 → <b>verdadero</b>. Entra al bloque.","c":[3],"e":[],"r":[],"ok":[],"nc":5,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"18 > 16  ✓","cap":"COMPARA 18: VERDADERO"},{"l":33,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12,"i":3},"o":"","t":"Actualiza <code>mayor</code> = <code>notas[i]</code> → <b>18</b>. (antes valía 16)","c":[],"e":[],"r":[3],"ok":[],"nc":5,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"mayor = 18","cap":"LEE NOTAS[3] = 18"},{"l":35,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12,"i":3},"o":"","t":"Evalúa <code>notas[i] &lt; menor</code> → 18 &lt; 12 → <b>falso</b>. No entra al bloque.","c":[3],"e":[],"r":[],"ok":[],"nc":6,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"18 < 12  ✗","cap":"COMPARA 18: FALSO"},{"l":31,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12,"i":4},"o":"","t":"Termina la vuelta con i = 3: <code>i++</code> → i = <b>4</b>. Comprueba <code>i &lt; notas.length</code> → 4 &lt; 5 → <b>verdadero</b>; da otra vuelta.","c":[],"e":[],"r":[],"ok":[],"nc":6,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"i = 4  ✓","cap":"RECORRE EL ARREGLO: i = 4"},{"l":32,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12,"i":4},"o":"","t":"Evalúa <code>notas[i] &gt; mayor</code> → 14 &gt; 18 → <b>falso</b>. No entra al bloque.","c":[4],"e":[],"r":[],"ok":[],"nc":7,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"14 > 18  ✗","cap":"COMPARA 14: FALSO"},{"l":35,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12,"i":4},"o":"","t":"Evalúa <code>notas[i] &lt; menor</code> → 14 &lt; 12 → <b>falso</b>. No entra al bloque.","c":[4],"e":[],"r":[],"ok":[],"nc":8,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"14 < 12  ✗","cap":"COMPARA 14: FALSO"},{"l":31,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12},"o":"","t":"Termina la vuelta con i = 4: <code>i++</code> → i = <b>5</b>. Comprueba <code>i &lt; notas.length</code> → 5 &lt; 5 → <b>falso</b>; sale del for.","c":[],"e":[],"r":[],"ok":[],"nc":8,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"i = 5  ✗ sale","cap":"TERMINA EL RECORRIDO"},{"l":39,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12},"o":"\nCalificacion mas alta: 18\n","t":"Imprime en la consola: <span class=\"out\">⏎Calificacion mas alta: 18⏎</span>","c":[],"e":[],"r":[],"ok":[],"nc":8,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"\"Calificacion mas alta:…\"","cap":"IMPRIME: CALIFICACION MAS ALTA: 18"},{"l":40,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12},"o":"Calificacion mas baja: 12\n","t":"Imprime en la consola: <span class=\"out\">Calificacion mas baja: 12⏎</span>","c":[],"e":[],"r":[],"ok":[],"nc":8,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"\"Calificacion mas baja:…\"","cap":"IMPRIME: CALIFICACION MAS BAJA: 12"},{"l":41,"m":"main","p":["main"],"v":{"notas":[12,16,15,18,14],"mayor":18,"menor":12},"o":"","t":"<b>Fin del programa</b>: main() terminó.","c":[],"e":[],"r":[],"ok":[],"nc":8,"ni":0,"arr":{"nom":"notas","ids":[0,1,5,3,4],"val":[12,16,15,18,14],"g":[0]},"aux":{"id":0,"val":12,"slot":0,"nom":"menor"},"n":"","cap":"FIN DEL PROGRAMA"}],"secciones":[["mostrarNotas",5]],"salida":"SISTEMA DE ADMINISTRACION DE NOTAS\n\nCantidad de estudiantes: 5\n\nCALIFICACIONES INICIALES\nPosicion 0: 12\nPosicion 1: 16\nPosicion 2: 9\nPosicion 3: 18\nPosicion 4: 14\n\nMODIFICANDO CALIFICACION...\n\nCALIFICACIONES ACTUALIZADAS\nPosicion 0: 12\nPosicion 1: 16\nPosicion 2: 15\nPosicion 3: 18\nPosicion 4: 14\n\nCalificacion mas alta: 18\nCalificacion mas baja: 12\n","metodos":{"main":[10,41],"mostrarNotas":[43,47]}},"marca":"sacijim · Semana 16","otras":[{"clase":"RegistroCalificaciones","url":"registro.html","etiqueta":"1.1 Registro"},{"clase":"SistemaNotas","url":"notas.html","etiqueta":"1.2 Notas"},{"clase":"SistemaIntercambio","url":"intercambio.html","etiqueta":"1.3 Intercambio"},{"clase":"SistemaOrdenamiento","url":"burbuja.html","etiqueta":"2.1 Bubble Sort"}]};
+const P = D.programa, S = P.pasos, $ = id => document.getElementById(id);
+const PAL = new Set('public static void int boolean new for if else return while break class String true false private var char double final import package'.split(' '));
+let k = 0, timer = null, vel = 1;
+const VELS = [0.5, 1, 2, 4];
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function color(l){
+  const m=l.match(/^(\s*)(\/\/.*|\/\*.*|\*.*)$/); if(m) return esc(m[1])+'<span class="cm">'+esc(m[2])+'</span>';
+  let o='',re=/("(?:[^"\\]|\\.)*"|'.'|\/\/.*$|\b\d+\b|\b[A-Za-z_]\w*\b)/g,i=0,x;
+  while((x=re.exec(l))){o+=esc(l.slice(i,x.index));const t=x[0];
+    o+= t[0]=='"'||t[0]=="'"?'<span class="st">'+esc(t)+'</span>':t.startsWith('//')?'<span class="cm">'+esc(t)+'</span>':/^\d/.test(t)?'<span class="nu">'+t+'</span>':PAL.has(t)?'<span class="kw">'+t+'</span>':esc(t);
+    i=x.index+t.length}
+  return o+esc(l.slice(i));
+}
+const FUENTE = P.fuente.split('\n');
+// ---------------------------------------------------------------- escenario: una barra por identidad
+const escena = $('esc');
+const ids = new Set(); S.forEach(s=>{ if(s.arr) s.arr.ids.forEach(i=>ids.add(i)); if(s.aux) ids.add(s.aux.id) });
+const barras = {}; ids.forEach(i=>{ const b=document.createElement('div'); b.className='bar'; b.innerHTML='<span></span>'; b.style.opacity=0; escena.appendChild(b); barras[i]=b });
+const fantasmas = [], indices = [];
+for(let i=0;i<12;i++){ const f=document.createElement('div'); f.className='fant'; f.innerHTML='<span></span>'; f.style.opacity=0; escena.appendChild(f); fantasmas.push(f);
+  const x=document.createElement('div'); x.className='ix'; escena.appendChild(x); indices.push(x) }
+const carro=document.createElement('div'); carro.className='carro'; escena.appendChild(carro);
+const patas=[0,1].map(()=>{const p=document.createElement('div'); p.className='pata'; escena.appendChild(p); return p});
+const pads=[0,1].map(()=>{const p=document.createElement('div'); p.className='pad'; escena.appendChild(p); return p});
+const MAXV = Math.max(1, ...S.flatMap(s=>s.arr?s.arr.val:[]), ...S.flatMap(s=>s.aux?[s.aux.val]:[]));
+
+function geom(n){ const W=escena.clientWidth, H=escena.clientHeight, slot=W/n, bw=Math.min(46, slot*.74);
+  return {W,H,slot,bw, x:i=>slot*i+slot/2, h:v=>Math.max(30, 34+(Math.max(0,v)/MAXV)*(H-24-34-92))} }
+function pinza(puntos){ // [[x, yTope]] con 1 o 2 puntos
+  const cx = puntos.length ? puntos.reduce((a,p)=>a+p[0],0)/puntos.length : 18;
+  carro.style.left = cx+'px';
+  patas.forEach((pa,i)=>{ const p = puntos[Math.min(i,puntos.length-1)] || [cx, 46];
+    const x0=cx, y0=19, x1=p[0], y1=p[1]-10, len=Math.hypot(x1-x0,y1-y0), ang=Math.atan2(y1-y0,x1-x0)*180/Math.PI;
+    pa.style.left=x0+'px'; pa.style.top=y0+'px'; pa.style.width=len+'px'; pa.style.transform=`rotate(${ang}deg)`;
+    pads[i].style.left=x1+'px'; pads[i].style.top=(y1-2)+'px' });
+}
+function ordenado(v){ let a=true,d=true; for(let i=1;i<v.length;i++){ if(v[i-1]>v[i])a=false; if(v[i-1]<v[i])d=false } return v.length>1&&(a||d) }
+function dibujar(s){
+  Object.values(barras).forEach(b=>{b.style.opacity=0});
+  fantasmas.forEach(f=>f.style.opacity=0); indices.forEach(x=>x.innerHTML='');
+  if(!s.arr){ pinza([]); return }
+  const v=s.arr.val, n=v.length, g=geom(n), gh=new Set(s.arr.g), cmp=new Set(s.c), wr=new Set(s.e), rd=new Set(s.r), ok=new Set(s.ok||[]);
+  const enBurbuja = /ordenar|burbuja/.test(s.m), todo = !enBurbuja && P.clase==='SistemaOrdenamiento' && ordenado(v) && k>40;
+  const cierto = (s.n||'').includes('✓');
+  v.forEach((val,i)=>{
+    const x=g.x(i), h=g.h(val);
+    if(gh.has(i)){ const f=fantasmas[i]; f.style.opacity=1; f.style.width=g.bw+'px'; f.style.height=h+'px'; f.style.left=(x-g.bw/2)+'px'; f.firstChild.textContent=val }
+    else { const b=barras[s.arr.ids[i]];
+      b.className='bar'+(ok.has(i)||todo?' ok':'')+(cmp.has(i)?(cierto&&s.c.length==2?' rojo':' cmp'):'')+(wr.has(i)?' rojo':'')+(rd.has(i)&&!cmp.has(i)&&!wr.has(i)?' cmp':'');
+      b.style.opacity=1; b.style.width=g.bw+'px'; b.style.height=h+'px'; b.style.transform=`translate(${x-g.bw/2}px,0)`; b.firstChild.textContent=val; b.removeAttribute('data-nom') }
+    const ptr = [];
+    for(const [nom,vv] of Object.entries(s.v)) if(typeof vv==='number' && vv===i && ['i','j','x','y','posicion1','posicion2','posMayor','posMenor','tercero'].includes(nom) && !(enBurbuja&&nom==='i')) ptr.push(nom);
+    if(typeof s.v.j==='number' && s.v.j+1===i && enBurbuja) ptr.push('j+1');
+    indices[i].style.left=x+'px'; indices[i].innerHTML = ptr.length ? '<b>'+ptr.join(' ')+'</b>' : '['+i+']';
+  });
+  if(s.aux){ const b=barras[s.aux.id], x=g.x(s.aux.slot), h=g.h(s.aux.val);
+    b.className='bar aux'; b.dataset.nom=s.aux.nom; b.style.opacity=1; b.style.width=g.bw+'px'; b.style.height=h+'px';
+    b.style.transform=`translate(${x-g.bw/2}px,-58px)`; b.firstChild.textContent=s.aux.val }
+  let sel = s.c.length ? s.c : (s.e.length ? s.e : s.r);
+  if(!sel.length && enBurbuja && typeof s.v.j==='number' && s.v.j+1<n) sel=[s.v.j, s.v.j+1];
+  if(enBurbuja && /desordenados/.test(FUENTE[s.l-1]) && cierto && typeof s.v.j==='number'){ [s.v.j,s.v.j+1].forEach(i=>{ const b=barras[s.arr.ids[i]]; if(b&&!gh.has(i)) b.classList.add('rojo') }) }
+  const tope = i => (s.aux && s.aux.slot===i && gh.has(i)) ? g.H-24-g.h(s.aux.val)-58 : g.H-24-g.h(v[i]);
+  pinza(sel.slice(0,2).map(i=>[g.x(i), tope(i)]));
+}
+// ---------------------------------------------------------------- codigo, textos y consola
+function codigo(s){
+  const [a,b]=P.metodos[s.m] || [1, FUENTE.length]; const filas=[];
+  for(let l=a;l<=b;l++){ const act=l===s.l;
+    filas.push(`<div class="${act?'act':''}"><i>${l}</i><span class="c">${color(FUENTE[l-1])||' '}</span>${act&&s.n?'<em>'+esc(s.n)+'</em>':''}</div>`) }
+  const box=$('lin'); box.innerHTML=filas.join('');
+  const act=box.querySelector('.act'); if(act) box.scrollTop = Math.max(0, act.offsetTop - box.clientHeight/2);
+  $('est').innerHTML = Object.entries(s.v).filter(([n,x])=>!Array.isArray(x)).map(([n,x])=>`<span>${esc(n)} = <b>${esc(x&&typeof x==='object'?'"'+x.txt+'"':x)}</b></span>`).join('') || '<span>&nbsp;</span>';
+}
+function segmento(){
+  if(P.clase!=='SistemaOrdenamiento') return '';
+  let sg=''; for(let i=0;i<=k;i++){ const s=S[i];
+    if(s.m==='ordenarAscendente' || (s.m==='burbuja' && s.v.ascendente===true)) sg='ASCENDENTE';
+    else if(s.m==='ordenarDescendente' || (s.m==='burbuja' && s.v.ascendente===false)) sg='DESCENDENTE';
+    else if(s.m==='ordenarOptimizado') sg='OPTIMIZADO' }
+  return sg;
+}
+let previo = '';
+function ir(n){
+  k=Math.max(0,Math.min(n,S.length-1)); const s=S[k];
+  const sg=segmento(); $('sub').textContent = P.sub + (sg?' · '+sg:'');
+  $('nc').textContent=s.nc; $('ni').textContent=s.ni;
+  dibujar(s); codigo(s);
+  let cap=''; for(let i=k;i>=0&&i>k-6;i--){ if(S[i].cap){cap=S[i].cap;break} }
+  $('cap').textContent = cap;
+  $('det').innerHTML = `<small>LÍNEA ${s.l} · ${esc(s.m)}() · PASO ${k+1}/${S.length}</small>${s.t}`;
+  let ant=''; for(let i=0;i<k;i++) ant+=S[i].o;
+  const todo=ant+s.o, lineas=todo.split('\n'), ult=lineas.slice(-4).join('\n'), corte=ult.length-s.o.length;
+  $('sal').innerHTML = '<small>CONSOLA</small>' + (s.o && corte>=0 ? esc(ult.slice(0,corte))+'<span class="nuevo">'+esc(ult.slice(corte))+'</span>' : esc(ult));
+  $('rng').value=k; $('pasoTxt').textContent=`paso ${k+1} / ${S.length}`; $('linTxt').textContent=`línea ${s.l} · ${s.m}()`;
+}
+function tic(){ if(k>=S.length-1){ pausa(); return } ir(k+1); timer=setTimeout(tic, Math.max(60, ((S[k].e.length||S[k].aux||S[k].c.length)?950:600)/vel)) }
+function play(){ if(timer){pausa();return} if(k>=S.length-1) ir(0); $('bPlay').textContent='❚❚'; timer=setTimeout(tic, 300) }
+function pausa(){ clearTimeout(timer); timer=null; $('bPlay').textContent='▶' }
+$('bPlay').onclick=play; $('bSig').onclick=()=>{pausa();ir(k+1)}; $('bAnt').onclick=()=>{pausa();ir(k-1)};
+$('rng').max=S.length-1; $('rng').oninput=e=>{pausa();ir(+e.target.value)};
+$('bVel').onclick=()=>{ vel=VELS[(VELS.indexOf(vel)+1)%VELS.length]; $('bVel').textContent=vel+'x' };
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){pausa();ir(k+1)} else if(e.key==='ArrowLeft'){pausa();ir(k-1)} else if(e.key===' '){e.preventDefault();play()} });
+window.addEventListener('resize',()=>ir(k));
+$('tit').textContent=P.titulo; $('arch').textContent=P.clase+'.java'; $('marca').textContent=D.marca;
+$('otras').innerHTML = D.otras.map(o=>`<a href="${o.url}" class="${o.clase===P.clase?'on':''}">${esc(o.etiqueta)}</a>`).join('');
+ir(0);
+setTimeout(play, 1000);
+</script>
+</body>
+</html>
