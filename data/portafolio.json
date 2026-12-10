@@ -1588,6 +1588,614 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "u4-semana-15",
+              "numero": 15,
+              "badge": "Semana 15",
+              "titulo": "Tema: Grafos, representacion y operaciones",
+              "tema": "Modulos 1 y 2 y proyectos 1, 2 y 3: rutas interurbanas, relaciones academicas y red logistica con grafos",
+              "descripcion": "Entregas de la semana: 2 infografias de modulo y 66 infografias de los 3 proyectos (una por operacion del menu) y codigo fuente en NetBeans.",
+              "resumenChatbot": "Semana 15 de Algoritmos (guia \"Semana 14 - Grafos, representacion y operaciones\"). Dos infografias de modulo: Modulo 1 fundamentos (G = (V, E), orden, tamano, grado, vertice aislado, adyacencia, lazo, aristas paralelas, camino, ciclo, suma de grados = 2|E|, matriz y lista de adyacencia) y Modulo 2 tipos (dirigido con grado de entrada y salida, ponderado con pesos, las 4 combinaciones), con las respuestas de sus evaluaciones. Tres proyectos de consola con menu y arquitectura Modelo - DAO - Vista: Proyecto 1 rutas interurbanas (grafo no dirigido y ponderado en km: ciudades y carreteras, grado, aisladas, conexion directa, BFS, DFS, rutas disponibles, mejor alternativa y distancia de una ruta; 20 infografias), Proyecto 2 relaciones academicas (grafo no dirigido y no ponderado: companeros, relaciones compartidas, grados, mas conectado, aislados, grupos conectados, ruta mas corta, BFS, DFS, recomendaciones por companeros en comun, sugerencias para aislados, grupos de colaboracion en triangulo y justificacion; 22 infografias) y Proyecto 3 red logistica (grafo dirigido y ponderado con km, costo y tiempo, matriz y lista de adyacencia, entrantes y salientes, BFS, DFS, Dijkstra por cada criterio, no alcanzables, impacto de cortar una ruta y reportes; 24 infografias). Cada infografia dibuja el grafo, muestra la entrada y salida real de la consola y explica el codigo linea por linea. Version sacijim Java 11, codigo en Semana15_sacijim.zip.",
+              "explicacionTecnica": "Version sacijim Java 11: GrafoRutas y GrafoAcademico con lista de adyacencia (Map de listas), BFS con cola LinkedList y DFS recursivo; GrafoLogistico guarda a la vez una matriz int[][] de km y la lista de rutas salientes, y Dijkstra es la version de arreglos O(V^2) con dist, previo y fijo.",
+              "abierta": true,
+              "baseUrl": "https://github.com/sacijim/portafolio/releases/download/semana15-algoritmos/",
+              "archivos": [
+                {
+                  "icono": "ZIP",
+                  "titulo": "Codigo Java — proyectos NetBeans RutasTransporte, RelacionesAcademicas y RedLogistica",
+                  "subtitulo": "Semana15_sacijim.zip",
+                  "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/semana15-algoritmos/Semana15_sacijim.zip",
+                  "descargarTexto": "Descargar .zip",
+                  "descargarNombre": "Semana15_sacijim.zip"
+                }
+              ],
+              "ejercicios": [
+                {
+                  "numero": "00",
+                  "titulo": "Modulos de la guia (Grafos)",
+                  "tema": "Infografia de cada modulo con las respuestas de su evaluacion",
+                  "explicacion": "Modulo 1: fundamentos de grafos. Modulo 2: tipos de grafos. Incluyen las respuestas de la evaluacion de cada modulo.",
+                  "metodos": [
+                    "Modulo 1",
+                    "Modulo 2"
+                  ],
+                  "items": [
+                    {
+                      "archivo": "MODULO-1.png",
+                      "titulo": "Modulo 1",
+                      "subtitulo": "Fundamentos: G = (V, E), orden, tamano, grado, caminos, ciclos y suma de grados",
+                      "alt": "Semana 15, Modulo 1",
+                      "lightboxTitle": "Semana 15 · Modulo 1"
+                    },
+                    {
+                      "archivo": "MODULO-2.png",
+                      "titulo": "Modulo 2",
+                      "subtitulo": "Tipos: dirigido / no dirigido, ponderado / no ponderado y sus 4 combinaciones",
+                      "alt": "Semana 15, Modulo 2",
+                      "lightboxTitle": "Semana 15 · Modulo 2"
+                    }
+                  ]
+                },
+                {
+                  "numero": "01",
+                  "titulo": "Proyecto 1 (Rutas interurbanas con grafos)",
+                  "tema": "Grafo no dirigido y ponderado (km) con lista de adyacencia, BFS, DFS y rutas alternativas",
+                  "explicacion": "Proyecto NetBeans RutasTransporte (Modelo/Ciudad, Modelo/Carretera, DAO/GrafoRutas, Vista/MenuOpciones, Vista/Principal). Cada infografia dibuja el grafo, muestra la entrada y salida real de la consola y explica el codigo linea por linea.",
+                  "metodos": [
+                    "registrarCiudad  ·  Registrar ciudad",
+                    "buscarPorCodigo  ·  Buscar por codigo",
+                    "buscarPorNombre  ·  Buscar por nombre",
+                    "modificarCiudad  ·  Modificar ciudad",
+                    "eliminarCiudad  ·  Eliminar ciudad",
+                    "listarCiudades  ·  Mostrar ciudades",
+                    "registrarCarretera  ·  Registrar carretera",
+                    "modificarDistancia  ·  Modificar distancia",
+                    "eliminarCarretera  ·  Eliminar carretera",
+                    "ciudadesConectadas  ·  Ciudades conectadas",
+                    "representacion  ·  Lista de adyacencia",
+                    "grado  ·  Grado de una ciudad",
+                    "ciudadesAisladas  ·  Ciudades aisladas",
+                    "conexionDirecta  ·  Conexion directa",
+                    "conexionesDe  ·  Conexiones de una ciudad",
+                    "bfs  ·  Recorrido BFS",
+                    "dfs  ·  Recorrido DFS",
+                    "rutasEntre  ·  Rutas disponibles",
+                    "alternativas  ·  Mejor alternativa",
+                    "distanciaRuta  ·  Distancia total de una ruta"
+                  ],
+                  "items": [
+                    {
+                      "archivo": "01-M1.png",
+                      "titulo": "Método 1",
+                      "subtitulo": "registrarCiudad  ·  Registrar ciudad",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M1",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M1"
+                    },
+                    {
+                      "archivo": "01-M2.png",
+                      "titulo": "Método 2",
+                      "subtitulo": "buscarPorCodigo  ·  Buscar por codigo",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M2",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M2"
+                    },
+                    {
+                      "archivo": "01-M3.png",
+                      "titulo": "Método 3",
+                      "subtitulo": "buscarPorNombre  ·  Buscar por nombre",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M3",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M3"
+                    },
+                    {
+                      "archivo": "01-M4.png",
+                      "titulo": "Método 4",
+                      "subtitulo": "modificarCiudad  ·  Modificar ciudad",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M4",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M4"
+                    },
+                    {
+                      "archivo": "01-M5.png",
+                      "titulo": "Método 5",
+                      "subtitulo": "eliminarCiudad  ·  Eliminar ciudad",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M5",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M5"
+                    },
+                    {
+                      "archivo": "01-M6.png",
+                      "titulo": "Método 6",
+                      "subtitulo": "listarCiudades  ·  Mostrar ciudades",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M6",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M6"
+                    },
+                    {
+                      "archivo": "01-M7.png",
+                      "titulo": "Método 7",
+                      "subtitulo": "registrarCarretera  ·  Registrar carretera",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M7",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M7"
+                    },
+                    {
+                      "archivo": "01-M8.png",
+                      "titulo": "Método 8",
+                      "subtitulo": "modificarDistancia  ·  Modificar distancia",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M8",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M8"
+                    },
+                    {
+                      "archivo": "01-M9.png",
+                      "titulo": "Método 9",
+                      "subtitulo": "eliminarCarretera  ·  Eliminar carretera",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M9",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M9"
+                    },
+                    {
+                      "archivo": "01-M10.png",
+                      "titulo": "Método 10",
+                      "subtitulo": "ciudadesConectadas  ·  Ciudades conectadas",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M10",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M10"
+                    },
+                    {
+                      "archivo": "01-M11.png",
+                      "titulo": "Método 11",
+                      "subtitulo": "representacion  ·  Lista de adyacencia",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M11",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M11"
+                    },
+                    {
+                      "archivo": "01-M12.png",
+                      "titulo": "Método 12",
+                      "subtitulo": "grado  ·  Grado de una ciudad",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M12",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M12"
+                    },
+                    {
+                      "archivo": "01-M13.png",
+                      "titulo": "Método 13",
+                      "subtitulo": "ciudadesAisladas  ·  Ciudades aisladas",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M13",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M13"
+                    },
+                    {
+                      "archivo": "01-M14.png",
+                      "titulo": "Método 14",
+                      "subtitulo": "conexionDirecta  ·  Conexion directa",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M14",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M14"
+                    },
+                    {
+                      "archivo": "01-M15.png",
+                      "titulo": "Método 15",
+                      "subtitulo": "conexionesDe  ·  Conexiones de una ciudad",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M15",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M15"
+                    },
+                    {
+                      "archivo": "01-M16.png",
+                      "titulo": "Método 16",
+                      "subtitulo": "bfs  ·  Recorrido BFS",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M16",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M16"
+                    },
+                    {
+                      "archivo": "01-M17.png",
+                      "titulo": "Método 17",
+                      "subtitulo": "dfs  ·  Recorrido DFS",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M17",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M17"
+                    },
+                    {
+                      "archivo": "01-M18.png",
+                      "titulo": "Método 18",
+                      "subtitulo": "rutasEntre  ·  Rutas disponibles",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M18",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M18"
+                    },
+                    {
+                      "archivo": "01-M19.png",
+                      "titulo": "Método 19",
+                      "subtitulo": "alternativas  ·  Mejor alternativa",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M19",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M19"
+                    },
+                    {
+                      "archivo": "01-M20.png",
+                      "titulo": "Método 20",
+                      "subtitulo": "distanciaRuta  ·  Distancia total de una ruta",
+                      "alt": "Proyecto 1 (Rutas interurbanas con grafos), imagen M20",
+                      "lightboxTitle": "Semana 15 · Proyecto 1 (Rutas interurbanas con grafos) · M20"
+                    }
+                  ]
+                },
+                {
+                  "numero": "02",
+                  "titulo": "Proyecto 2 (Relaciones academicas con grafos)",
+                  "tema": "Grafo no dirigido y no ponderado: analisis de la red y recomendaciones de companeros",
+                  "explicacion": "Proyecto NetBeans RelacionesAcademicas (Modelo/Estudiante, DAO/GrafoAcademico, Vista/MenuOpciones, Vista/Principal). Cada infografia dibuja el grafo, muestra la entrada y salida real de la consola y explica el codigo linea por linea.",
+                  "metodos": [
+                    "registrarEstudiante  ·  Registrar estudiante",
+                    "buscarPorCodigo  ·  Buscar por codigo",
+                    "buscarPorNombre  ·  Buscar por nombre",
+                    "modificarEstudiante  ·  Modificar estudiante",
+                    "eliminarEstudiante  ·  Eliminar estudiante",
+                    "listarEstudiantes  ·  Mostrar estudiantes",
+                    "registrarRelacion  ·  Registrar relacion",
+                    "eliminarRelacion  ·  Eliminar relacion",
+                    "companeros  ·  Companeros de un estudiante",
+                    "relacionesCompartidas  ·  Relaciones compartidas",
+                    "grado  ·  Grado de cada estudiante",
+                    "mayorConexiones  ·  Mayor numero de conexiones",
+                    "aislados  ·  Estudiantes aislados",
+                    "companerosEnComun  ·  Companeros en comun",
+                    "gruposConectados  ·  Grupos conectados",
+                    "ruta  ·  Ruta entre dos estudiantes",
+                    "bfs  ·  Recorrido BFS",
+                    "dfs  ·  Recorrido DFS",
+                    "recomendar  ·  Recomendar companeros",
+                    "sinConexiones  ·  Sugerencias para aislados",
+                    "gruposColaboracion  ·  Grupos de colaboracion",
+                    "justificar  ·  Justificar recomendacion"
+                  ],
+                  "items": [
+                    {
+                      "archivo": "02-M1.png",
+                      "titulo": "Método 1",
+                      "subtitulo": "registrarEstudiante  ·  Registrar estudiante",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M1",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M1"
+                    },
+                    {
+                      "archivo": "02-M2.png",
+                      "titulo": "Método 2",
+                      "subtitulo": "buscarPorCodigo  ·  Buscar por codigo",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M2",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M2"
+                    },
+                    {
+                      "archivo": "02-M3.png",
+                      "titulo": "Método 3",
+                      "subtitulo": "buscarPorNombre  ·  Buscar por nombre",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M3",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M3"
+                    },
+                    {
+                      "archivo": "02-M4.png",
+                      "titulo": "Método 4",
+                      "subtitulo": "modificarEstudiante  ·  Modificar estudiante",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M4",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M4"
+                    },
+                    {
+                      "archivo": "02-M5.png",
+                      "titulo": "Método 5",
+                      "subtitulo": "eliminarEstudiante  ·  Eliminar estudiante",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M5",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M5"
+                    },
+                    {
+                      "archivo": "02-M6.png",
+                      "titulo": "Método 6",
+                      "subtitulo": "listarEstudiantes  ·  Mostrar estudiantes",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M6",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M6"
+                    },
+                    {
+                      "archivo": "02-M7.png",
+                      "titulo": "Método 7",
+                      "subtitulo": "registrarRelacion  ·  Registrar relacion",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M7",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M7"
+                    },
+                    {
+                      "archivo": "02-M8.png",
+                      "titulo": "Método 8",
+                      "subtitulo": "eliminarRelacion  ·  Eliminar relacion",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M8",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M8"
+                    },
+                    {
+                      "archivo": "02-M9.png",
+                      "titulo": "Método 9",
+                      "subtitulo": "companeros  ·  Companeros de un estudiante",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M9",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M9"
+                    },
+                    {
+                      "archivo": "02-M10.png",
+                      "titulo": "Método 10",
+                      "subtitulo": "relacionesCompartidas  ·  Relaciones compartidas",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M10",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M10"
+                    },
+                    {
+                      "archivo": "02-M11.png",
+                      "titulo": "Método 11",
+                      "subtitulo": "grado  ·  Grado de cada estudiante",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M11",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M11"
+                    },
+                    {
+                      "archivo": "02-M12.png",
+                      "titulo": "Método 12",
+                      "subtitulo": "mayorConexiones  ·  Mayor numero de conexiones",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M12",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M12"
+                    },
+                    {
+                      "archivo": "02-M13.png",
+                      "titulo": "Método 13",
+                      "subtitulo": "aislados  ·  Estudiantes aislados",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M13",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M13"
+                    },
+                    {
+                      "archivo": "02-M14.png",
+                      "titulo": "Método 14",
+                      "subtitulo": "companerosEnComun  ·  Companeros en comun",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M14",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M14"
+                    },
+                    {
+                      "archivo": "02-M15.png",
+                      "titulo": "Método 15",
+                      "subtitulo": "gruposConectados  ·  Grupos conectados",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M15",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M15"
+                    },
+                    {
+                      "archivo": "02-M16.png",
+                      "titulo": "Método 16",
+                      "subtitulo": "ruta  ·  Ruta entre dos estudiantes",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M16",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M16"
+                    },
+                    {
+                      "archivo": "02-M17.png",
+                      "titulo": "Método 17",
+                      "subtitulo": "bfs  ·  Recorrido BFS",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M17",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M17"
+                    },
+                    {
+                      "archivo": "02-M18.png",
+                      "titulo": "Método 18",
+                      "subtitulo": "dfs  ·  Recorrido DFS",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M18",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M18"
+                    },
+                    {
+                      "archivo": "02-M19.png",
+                      "titulo": "Método 19",
+                      "subtitulo": "recomendar  ·  Recomendar companeros",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M19",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M19"
+                    },
+                    {
+                      "archivo": "02-M20.png",
+                      "titulo": "Método 20",
+                      "subtitulo": "sinConexiones  ·  Sugerencias para aislados",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M20",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M20"
+                    },
+                    {
+                      "archivo": "02-M21.png",
+                      "titulo": "Método 21",
+                      "subtitulo": "gruposColaboracion  ·  Grupos de colaboracion",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M21",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M21"
+                    },
+                    {
+                      "archivo": "02-M22.png",
+                      "titulo": "Método 22",
+                      "subtitulo": "justificar  ·  Justificar recomendacion",
+                      "alt": "Proyecto 2 (Relaciones academicas con grafos), imagen M22",
+                      "lightboxTitle": "Semana 15 · Proyecto 2 (Relaciones academicas con grafos) · M22"
+                    }
+                  ]
+                },
+                {
+                  "numero": "03",
+                  "titulo": "Proyecto 3 (Red logistica con Dijkstra)",
+                  "tema": "Grafo dirigido y ponderado (km, costo, tiempo) con matriz y lista de adyacencia, recorridos y Dijkstra",
+                  "explicacion": "Proyecto NetBeans RedLogistica (Modelo/Instalacion, Modelo/Ruta, DAO/GrafoLogistico, Vista/MenuOpciones, Vista/Principal). Cada infografia dibuja el grafo dirigido, muestra la entrada y salida real de la consola y explica el codigo linea por linea.",
+                  "metodos": [
+                    "registrarInstalacion  ·  Registrar instalacion",
+                    "buscar  ·  Buscar instalacion",
+                    "modificarInstalacion  ·  Modificar instalacion",
+                    "eliminarInstalacion  ·  Eliminar instalacion",
+                    "listarInstalaciones  ·  Mostrar instalaciones",
+                    "registrarRuta  ·  Registrar ruta",
+                    "modificarPesos  ·  Modificar pesos",
+                    "eliminarRuta  ·  Eliminar ruta",
+                    "rutasAlternativas  ·  Rutas alternativas",
+                    "getMatriz  ·  Matriz de adyacencia",
+                    "getLista  ·  Lista de adyacencia",
+                    "entrantes / salientes  ·  Entrantes y salientes",
+                    "gradoEntrada / gradoSalida  ·  Grados de entrada y salida",
+                    "aisladas  ·  Instalaciones aisladas",
+                    "bfs  ·  Recorrido BFS",
+                    "dfs  ·  Recorrido DFS",
+                    "dijkstra  ·  Ruta optima (Dijkstra)",
+                    "compararCriterios  ·  Comparar criterios",
+                    "noAlcanzables  ·  Destinos no alcanzables",
+                    "perdidosSinRuta  ·  Impacto de cortar una ruta",
+                    "total  ·  Total de una ruta",
+                    "compararCostos  ·  Comparar costos",
+                    "estrategicas  ·  Instalaciones estrategicas",
+                    "reporte  ·  Reporte general"
+                  ],
+                  "items": [
+                    {
+                      "archivo": "03-M1.png",
+                      "titulo": "Método 1",
+                      "subtitulo": "registrarInstalacion  ·  Registrar instalacion",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M1",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M1"
+                    },
+                    {
+                      "archivo": "03-M2.png",
+                      "titulo": "Método 2",
+                      "subtitulo": "buscar  ·  Buscar instalacion",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M2",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M2"
+                    },
+                    {
+                      "archivo": "03-M3.png",
+                      "titulo": "Método 3",
+                      "subtitulo": "modificarInstalacion  ·  Modificar instalacion",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M3",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M3"
+                    },
+                    {
+                      "archivo": "03-M4.png",
+                      "titulo": "Método 4",
+                      "subtitulo": "eliminarInstalacion  ·  Eliminar instalacion",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M4",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M4"
+                    },
+                    {
+                      "archivo": "03-M5.png",
+                      "titulo": "Método 5",
+                      "subtitulo": "listarInstalaciones  ·  Mostrar instalaciones",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M5",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M5"
+                    },
+                    {
+                      "archivo": "03-M6.png",
+                      "titulo": "Método 6",
+                      "subtitulo": "registrarRuta  ·  Registrar ruta",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M6",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M6"
+                    },
+                    {
+                      "archivo": "03-M7.png",
+                      "titulo": "Método 7",
+                      "subtitulo": "modificarPesos  ·  Modificar pesos",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M7",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M7"
+                    },
+                    {
+                      "archivo": "03-M8.png",
+                      "titulo": "Método 8",
+                      "subtitulo": "eliminarRuta  ·  Eliminar ruta",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M8",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M8"
+                    },
+                    {
+                      "archivo": "03-M9.png",
+                      "titulo": "Método 9",
+                      "subtitulo": "rutasAlternativas  ·  Rutas alternativas",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M9",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M9"
+                    },
+                    {
+                      "archivo": "03-M10.png",
+                      "titulo": "Método 10",
+                      "subtitulo": "getMatriz  ·  Matriz de adyacencia",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M10",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M10"
+                    },
+                    {
+                      "archivo": "03-M11.png",
+                      "titulo": "Método 11",
+                      "subtitulo": "getLista  ·  Lista de adyacencia",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M11",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M11"
+                    },
+                    {
+                      "archivo": "03-M12.png",
+                      "titulo": "Método 12",
+                      "subtitulo": "entrantes / salientes  ·  Entrantes y salientes",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M12",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M12"
+                    },
+                    {
+                      "archivo": "03-M13.png",
+                      "titulo": "Método 13",
+                      "subtitulo": "gradoEntrada / gradoSalida  ·  Grados de entrada y salida",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M13",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M13"
+                    },
+                    {
+                      "archivo": "03-M14.png",
+                      "titulo": "Método 14",
+                      "subtitulo": "aisladas  ·  Instalaciones aisladas",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M14",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M14"
+                    },
+                    {
+                      "archivo": "03-M15.png",
+                      "titulo": "Método 15",
+                      "subtitulo": "bfs  ·  Recorrido BFS",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M15",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M15"
+                    },
+                    {
+                      "archivo": "03-M16.png",
+                      "titulo": "Método 16",
+                      "subtitulo": "dfs  ·  Recorrido DFS",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M16",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M16"
+                    },
+                    {
+                      "archivo": "03-M17.png",
+                      "titulo": "Método 17",
+                      "subtitulo": "dijkstra  ·  Ruta optima (Dijkstra)",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M17",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M17"
+                    },
+                    {
+                      "archivo": "03-M18.png",
+                      "titulo": "Método 18",
+                      "subtitulo": "compararCriterios  ·  Comparar criterios",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M18",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M18"
+                    },
+                    {
+                      "archivo": "03-M19.png",
+                      "titulo": "Método 19",
+                      "subtitulo": "noAlcanzables  ·  Destinos no alcanzables",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M19",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M19"
+                    },
+                    {
+                      "archivo": "03-M20.png",
+                      "titulo": "Método 20",
+                      "subtitulo": "perdidosSinRuta  ·  Impacto de cortar una ruta",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M20",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M20"
+                    },
+                    {
+                      "archivo": "03-M21.png",
+                      "titulo": "Método 21",
+                      "subtitulo": "total  ·  Total de una ruta",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M21",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M21"
+                    },
+                    {
+                      "archivo": "03-M22.png",
+                      "titulo": "Método 22",
+                      "subtitulo": "compararCostos  ·  Comparar costos",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M22",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M22"
+                    },
+                    {
+                      "archivo": "03-M23.png",
+                      "titulo": "Método 23",
+                      "subtitulo": "estrategicas  ·  Instalaciones estrategicas",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M23",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M23"
+                    },
+                    {
+                      "archivo": "03-M24.png",
+                      "titulo": "Método 24",
+                      "subtitulo": "reporte  ·  Reporte general",
+                      "alt": "Proyecto 3 (Red logistica con Dijkstra), imagen M24",
+                      "lightboxTitle": "Semana 15 · Proyecto 3 (Red logistica con Dijkstra) · M24"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
