@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bubble Sort · Simulación</title>
+<style>
+:root{
+  --bg:#FFF4F9; --grid:rgba(200,80,138,.07); --panel:#FFFFFF; --borde:#F1CFE0; --txt:#4A2E45; --suave:#9A7A90; --titulo:#7A1F52; --sub:#C8508A;
+  --barra:#F7E3EE; --barrab:#E3B5CB; --num:#7A1F52; --cmp:#FFE7A3; --cmpb:#E0A100; --rojo:#F28AA6; --rojob:#D23A6A; --verde:#BFEBD3; --verdeb:#2E9E6A;
+  --pinza:#B07AA0; --riel:#E3B5CB; --code:#FFFFFF; --codeTxt:#5A3A52; --linea:#FCE3EE; --lineab:#C8508A; --nlin:#D3B2C4;
+  --kw:#A3245E; --st:#2E8B57; --nu:#D9822B; --nota:#C8508A; --cap:#7A1F52; --cons:#FFF9FC; --sombra:0 10px 30px rgba(200,80,138,.13);
+  --mono:'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace; --sans:'Montserrat','Segoe UI',system-ui,sans-serif;
+}
+[data-tema="oscuro"]{
+  --bg:#161A22; --grid:rgba(255,255,255,.035); --panel:#1E2430; --borde:#2E3646; --txt:#C9D1DC; --suave:#7B8496; --titulo:#F3F5F8; --sub:#8C96AE;
+  --barra:#3A4256; --barrab:#59627A; --num:#E6EAF0; --cmp:#5A4A20; --cmpb:#F2C14E; --rojo:#D9546A; --rojob:#FF8095; --verde:#3E9A62; --verdeb:#7CE3A1;
+  --pinza:#9AA3B8; --riel:#4A5266; --code:#1E2430; --codeTxt:#C9D1DC; --linea:#2E3646; --lineab:#F2C14E; --nlin:#566078;
+  --kw:#C792EA; --st:#C3E88D; --nu:#F78C6C; --nota:#F2C14E; --cap:#D7DCE4; --cons:#12161E; --sombra:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:var(--sans)}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;padding:18px 0 118px}
+header{text-align:center;padding:0 14px}
+h1{font-size:clamp(28px,6vw,44px);font-weight:900;letter-spacing:.5px;margin:4px 0 0;color:var(--titulo);line-height:1.05}
+.sub{font-size:clamp(11px,1.6vw,13px);letter-spacing:2px;color:var(--sub);font-weight:700;margin-top:4px;min-height:16px}
+.cont{display:flex;justify-content:center;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.cont div{display:flex;align-items:center;gap:14px;border:1px solid var(--borde);background:var(--panel);border-radius:7px;padding:6px 12px;font-size:11px;letter-spacing:1px;color:var(--suave);font-weight:700}
+.cont b{font-family:var(--mono);font-size:16px;color:var(--nota);min-width:20px;text-align:right}
+main{max-width:1240px;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--borde);border-radius:12px;box-shadow:var(--sombra);overflow:hidden}
+.esc{position:relative;height:clamp(250px,36vw,340px);margin:10px 14px 0}
+.riel{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--riel);border-radius:2px}
+.carro{position:absolute;top:5px;width:28px;height:14px;border-radius:5px;background:var(--panel);border:2px solid var(--pinza);transform:translateX(-50%);transition:left .55s cubic-bezier(.45,.05,.25,1);z-index:4}
+.carro::after{content:'';position:absolute;left:50%;top:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--rojob)}
+.pata{position:absolute;height:3px;background:var(--pinza);transform-origin:0 50%;border-radius:2px;transition:all .55s cubic-bezier(.45,.05,.25,1);z-index:3}
+.pad{position:absolute;width:28px;height:8px;border-radius:3px;background:var(--panel);border:2px solid var(--pinza);transform:translateX(-50%);transition:all .55s cubic-bezier(.45,.05,.25,1);z-index:4}
+.base{position:absolute;left:0;right:0;bottom:22px;height:2px;background:var(--riel)}
+.bar{position:absolute;bottom:24px;left:0;border-radius:6px 6px 3px 3px;background:var(--barra);border:2px solid var(--barrab);display:flex;align-items:flex-end;justify-content:center;
+  transition:transform .6s cubic-bezier(.45,.05,.25,1),height .5s ease,background .35s,border-color .35s,opacity .35s;will-change:transform}
+.bar span{font-family:var(--mono);font-weight:800;font-size:clamp(12px,1.7vw,16px);color:var(--num);padding-bottom:6px}
+.bar.cmp{background:var(--cmp);border-color:var(--cmpb)}
+.bar.rojo{background:var(--rojo);border-color:var(--rojob);z-index:2}
+.bar.rojo span{color:#fff}
+.bar.alto{z-index:3}
+.bar.ok{background:var(--verde);border-color:var(--verdeb);box-shadow:0 3px 0 -1px var(--verdeb)}
+[data-tema="claro"] .bar.ok span{color:#1F6B47}
+.ix{position:absolute;bottom:3px;font-family:var(--mono);font-size:10.5px;color:var(--suave);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.ix b{color:var(--nota)}
+.cap{margin:12px 14px 0;text-align:center;font-family:var(--mono);font-size:clamp(11.5px,1.5vw,13px);letter-spacing:1.2px;color:var(--cap);font-weight:700;min-height:38px;line-height:1.45}
+.est{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px 14px 14px;min-height:46px}
+.est span{font-family:var(--mono);font-size:12px;border:1px solid var(--borde);border-radius:7px;padding:3px 9px;background:var(--bg);color:var(--suave);transition:border-color .3s,background .3s}
+.est span b{color:var(--txt)}
+.est span.cambio{border-color:var(--nota);background:var(--linea)}
+.sal{background:var(--cons);padding:10px 14px;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;height:118px;overflow:hidden;color:var(--txt);display:flex;flex-direction:column;justify-content:flex-end}
+.sal .nuevo{background:var(--nota);color:#1b1200;border-radius:3px}
+.tt{font-size:10.5px;letter-spacing:1.6px;color:var(--suave);font-weight:800;padding:9px 14px 0;font-family:var(--mono)}
+.ed .top{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--borde)}
+.ed .top i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ed .top span{margin-left:6px;font-family:var(--mono);font-size:11px;background:var(--linea);padding:2px 10px;border-radius:4px;color:var(--codeTxt)}
+.lin{font-family:var(--mono);font-size:clamp(11px,1.25vw,13.5px);line-height:1.7;padding:8px 0;max-height:520px;overflow:auto;position:relative}
+.lin div{display:flex;white-space:pre;color:var(--codeTxt);border-left:3px solid transparent;padding-right:10px;transition:background .3s}
+.lin div i{flex:0 0 2.6em;text-align:right;padding-right:12px;color:var(--nlin);font-style:normal}
+.lin div.act{background:var(--linea);border-left-color:var(--lineab)}
+.lin div.act i{color:var(--lineab);font-weight:700}
+.kw{color:var(--kw)}.st{color:var(--st)}.nu{color:var(--nu)}
+.como{position:relative;padding:6px 14px 14px;max-height:300px;overflow:auto}
+.como div{display:flex;gap:9px;align-items:flex-start;padding:4px 6px;border-radius:7px;font-size:13.5px;line-height:1.4;transition:background .3s}
+.como div b{flex:0 0 auto;min-width:26px;text-align:center;font-family:var(--mono);font-size:11.5px;border-radius:5px;padding:1px 5px;background:var(--linea);color:var(--nota)}
+.como div.act{background:var(--linea)}
+.como div.act b{background:var(--nota);color:var(--panel)}
+.otras{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px auto 0;padding:0 16px;max-width:1240px}
+.otras a{font-size:12px;font-weight:700;text-decoration:none;color:var(--sub);border:1px solid var(--borde);border-radius:999px;padding:5px 12px;background:var(--panel)}
+.otras a.on{color:var(--panel);background:var(--sub);border-color:var(--sub)}
+.marca{text-align:center;margin-top:10px;font-weight:800;font-size:12.5px;color:var(--titulo);opacity:.75}
+.ctrl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 20px));background:var(--panel);border:1px solid var(--borde);
+  border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 10px;display:grid;grid-template-columns:auto auto auto auto 1fr auto;gap:6px;align-items:center;z-index:5}
+.ctrl button{font:inherit;font-size:15px;min-width:38px;height:36px;border-radius:9px;border:1px solid var(--borde);background:var(--bg);color:var(--txt);cursor:pointer}
+.ctrl button.p{background:var(--sub);border-color:var(--sub);color:#fff;min-width:48px}
+[data-tema="oscuro"] .ctrl button.p{background:var(--nota);border-color:var(--nota);color:#1b1200}
+.ctrl input{width:100%;accent-color:var(--sub)}
+.ctrl .vel{font-size:11.5px;font-weight:800;padding:0 9px}
+.ctrl .num{grid-column:1/-1;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--suave)}
+@media (min-width:980px){ body.invertido main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)} body.invertido .col.der{order:-1} main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start} .col.der{position:sticky;top:12px} .lin{max-height:calc(52vh - 60px)} .como{max-height:calc(30vh - 60px);min-height:110px} }
+@media (min-width:640px) and (max-width:979px){ main{max-width:760px} }
+@media (max-width:520px){ .ctrl{grid-template-columns:auto auto auto 1fr auto} .ctrl #bIni{display:none} .lin{max-height:360px} }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="tit"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="cont"><div>COMPARACIONES <b id="nc">0</b></div><div>INTERCAMBIOS <b id="ni">0</b></div></div>
+</header>
+<main>
+  <div class="col">
+    <section class="card"><div class="esc" id="esc"><div class="riel"></div><div class="base"></div></div><div class="cap" id="cap"></div><div class="est" id="est"></div></section>
+    <section class="card"><div class="tt">CONSOLA</div><div class="sal" id="sal"></div></section>
+  </div>
+  <div class="col der">
+    <section class="card ed"><div class="top"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span id="arch"></span></div><div class="lin" id="lin"></div></section>
+    <section class="card"><div class="tt">¿CÓMO FUNCIONA?</div><div class="como" id="como"></div></section>
+  </div>
+</main>
+<nav class="otras" id="otras"></nav>
+<div class="marca" id="marca"></div>
+<div class="ctrl">
+  <button id="bIni" title="Reiniciar">↺</button><button id="bAnt" title="Paso anterior">◀</button><button id="bPlay" class="p" title="Reproducir / pausar">▶</button><button id="bSig" title="Paso siguiente">▶︎</button>
+  <input type="range" id="rng" min="0" value="0" aria-label="Paso"><button id="bVel" class="vel" title="Velocidad">1x</button>
+  <div class="num"><span id="pasoTxt"></span><span id="linTxt"></span></div>
+</div>
+<script>
+const D = {"programa":{"clase":"SistemaOrdenamiento","archivo":"burbuja-optimizado","titulo":"BUBBLE SORT","sub":"LECCIÓN 2.1 · RETO OPTIMIZADO","codigo":[[1,70,"public static void ordenarOptimizado(int[] notas) {"],[2,71,"    for (int i = 0; i < notas.length - 1; i++) {"],[3,72,"        boolean intercambio = false;"],[4,73,"        for (int j = 0; j < notas.length - 1 - i; j++) {"],[5,74,"            if (notas[j] > notas[j + 1]) {"],[6,75,"                int auxiliar = notas[j];"],[7,76,"                notas[j] = notas[j + 1];"],[8,77,"                notas[j + 1] = auxiliar;"],[9,78,"                intercambio = true;"],[10,79,"            }"],[11,80,"        }"],[12,83,"        if (!intercambio) {"],[13,85,"            break;"],[14,86,"        }"],[15,87,"    }"],[16,88,"}"]],"como":[[1,"Reto: Bubble Sort que se detiene cuando ya está ordenado."],[2,"Ciclo externo: cada vuelta es una pasada (máximo length - 1)."],[3,"Al empezar cada pasada todavía no hubo intercambios."],[4,"Ciclo interno: recorre los vecinos; resta i porque el final ya está ordenado."],[5,"Compara cada elemento con el siguiente: ¿están en orden incorrecto?"],[6,"Intercambio, paso 1: guarda notas[j] en la variable auxiliar."],[7,"Paso 2: el vecino de la derecha pasa a la izquierda."],[8,"Paso 3: el valor guardado pasa a la derecha."],[9,"Se anota que en esta pasada sí hubo un intercambio."],[12,"Si la pasada no hizo ningún intercambio, el arreglo ya está ordenado."],[13,"Sale del ciclo: no hace las pasadas que faltan."]],"pasos":[{"l":71,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0},"o":"SISTEMA DE ORDENAMIENTO DE CALIFICACIONES\n\nCALIFICACIONES ORIGINALES\n14 18 11 20 9 16 13 15 8 19 \n\nORDEN ASCENDENTE\nPasada 1: 14 11 18 9 16 13 15 8 19 20 \nPasada 2: 11 14 9 16 13 15 8 18 19 20 \nPasada 3: 11 9 14 13 15 8 16 18 19 20 \nPasada 4: 9 11 13 14 8 15 16 18 19 20 \nPasada 5: 9 11 13 8 14 15 16 18 19 20 \nPasada 6: 9 11 8 13 14 15 16 18 19 20 \nPasada 7: 9 8 11 13 14 15 16 18 19 20 \nPasada 8: 8 9 11 13 14 15 16 18 19 20 \nPasada 9: 8 9 11 13 14 15 16 18 19 20 \n\nCALIFICACIONES ORDENADAS\n8 9 11 13 14 15 16 18 19 20 \n\nORDEN DESCENDENTE\nCALIFICACIONES ORDENADAS\n20 19 18 16 15 14 13 11 9 8 \n\nRETO: BUBBLE SORT OPTIMIZADO\n8 9 11 13 15 14 16 18 19 20 \n","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"i = 0  ✓","cap":"EMPIEZA OTRA PASADA","dl":2},{"l":72,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"intercambio = false","cap":"NUEVA PASADA: TODAVÍA NO HAY INTERCAMBIOS","dl":3},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":0},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":0,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"j = 0  ✓","cap":"RECORRE LOS VECINOS: j = 0","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":0},"o":"","c":[0,1],"e":[],"r":[],"ok":[],"nc":1,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"8 > 9  ✗","cap":"COMPARA 8 Y 9: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":1},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":1,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"j = 1  ✓","cap":"RECORRE LOS VECINOS: j = 1","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":1},"o":"","c":[1,2],"e":[],"r":[],"ok":[],"nc":2,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"9 > 11  ✗","cap":"COMPARA 9 Y 11: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":2},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":2,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"j = 2  ✓","cap":"RECORRE LOS VECINOS: j = 2","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":2},"o":"","c":[2,3],"e":[],"r":[],"ok":[],"nc":3,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"11 > 13  ✗","cap":"COMPARA 11 Y 13: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":3},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":3,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"j = 3  ✓","cap":"RECORRE LOS VECINOS: j = 3","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":3},"o":"","c":[3,4],"e":[],"r":[],"ok":[],"nc":4,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"13 > 15  ✗","cap":"COMPARA 13 Y 15: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":4},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":4,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"j = 4  ✓","cap":"RECORRE LOS VECINOS: j = 4","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":4},"o":"","c":[4,5],"e":[],"r":[],"ok":[],"nc":5,"ni":0,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{},"n":"15 > 14  ✓","cap":"COMPARA 15 Y 14: 15 ES MAYOR, CAMBIAN DE LUGAR","dl":5},{"l":75,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,15,14,16,18,19,20],"i":0,"intercambio":false,"j":4,"auxiliar":15},"o":"","c":[],"e":[],"r":[4],"ok":[],"nc":5,"ni":0,"mov":[4,"aux"],"arr":{"nom":"notas","ids":[10,11,12,13,14,15,16,17,18,19],"val":[8,9,11,13,15,14,16,18,19,20],"real":[8,9,11,13,15,14,16,18,19,20]},"lift":{"14":66,"15":28},"n":"auxiliar = 15","cap":"1/3 · LA PINZA LEVANTA LOS DOS · auxiliar = 15","dl":6},{"l":76,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,14,16,18,19,20],"i":0,"intercambio":false,"j":4,"auxiliar":15},"o":"","c":[],"e":[4],"r":[5],"ok":[],"nc":5,"ni":0,"mov":[5,4],"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,14,16,18,19,20]},"lift":{"14":66,"15":28},"n":"notas[4] = 14","cap":"2/3 · SE CRUZAN EN EL AIRE · notas[4] = 14","dl":7},{"l":77,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":false,"j":4,"auxiliar":15},"o":"","c":[],"e":[5],"r":[],"ok":[],"nc":5,"ni":1,"mov":["aux",5],"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"notas[5] = 15","cap":"3/3 · BAJAN INTERCAMBIADOS · notas[5] = 15","dl":8},{"l":78,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":4},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":5,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"intercambio = true","cap":"INTERCAMBIO = true","dl":9},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":5},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":5,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 5  ✓","cap":"RECORRE LOS VECINOS: j = 5","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":5},"o":"","c":[5,6],"e":[],"r":[],"ok":[],"nc":6,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"15 > 16  ✗","cap":"COMPARA 15 Y 16: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":6},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":6,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 6  ✓","cap":"RECORRE LOS VECINOS: j = 6","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":6},"o":"","c":[6,7],"e":[],"r":[],"ok":[],"nc":7,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"16 > 18  ✗","cap":"COMPARA 16 Y 18: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":7},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":7,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 7  ✓","cap":"RECORRE LOS VECINOS: j = 7","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":7},"o":"","c":[7,8],"e":[],"r":[],"ok":[],"nc":8,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"18 > 19  ✗","cap":"COMPARA 18 Y 19: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":8},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":8,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 8  ✓","cap":"RECORRE LOS VECINOS: j = 8","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true,"j":8},"o":"","c":[8,9],"e":[],"r":[],"ok":[],"nc":9,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"19 > 20  ✗","cap":"COMPARA 19 Y 20: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":9,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 9  ✗ sale","cap":"RECORRE LOS VECINOS: j = ","dl":4},{"l":83,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":0,"intercambio":true},"o":"Pasada 1: 8 9 11 13 14 15 16 18 19 20 \n","c":[],"e":[],"r":[],"ok":[9],"nc":9,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"!true  ✗","cap":"HUBO INTERCAMBIOS: TOCA OTRA PASADA","dl":12},{"l":71,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":9,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"i = 1  ✓","cap":"EMPIEZA OTRA PASADA","dl":2},{"l":72,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":9,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"intercambio = false","cap":"NUEVA PASADA: TODAVÍA NO HAY INTERCAMBIOS","dl":3},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":0},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":9,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 0  ✓","cap":"RECORRE LOS VECINOS: j = 0","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":0},"o":"","c":[0,1],"e":[],"r":[],"ok":[9],"nc":10,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"8 > 9  ✗","cap":"COMPARA 8 Y 9: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":1},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":10,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 1  ✓","cap":"RECORRE LOS VECINOS: j = 1","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":1},"o":"","c":[1,2],"e":[],"r":[],"ok":[9],"nc":11,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"9 > 11  ✗","cap":"COMPARA 9 Y 11: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":2},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":11,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 2  ✓","cap":"RECORRE LOS VECINOS: j = 2","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":2},"o":"","c":[2,3],"e":[],"r":[],"ok":[9],"nc":12,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"11 > 13  ✗","cap":"COMPARA 11 Y 13: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":3},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":12,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 3  ✓","cap":"RECORRE LOS VECINOS: j = 3","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":3},"o":"","c":[3,4],"e":[],"r":[],"ok":[9],"nc":13,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"13 > 14  ✗","cap":"COMPARA 13 Y 14: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":4},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":13,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 4  ✓","cap":"RECORRE LOS VECINOS: j = 4","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":4},"o":"","c":[4,5],"e":[],"r":[],"ok":[9],"nc":14,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"14 > 15  ✗","cap":"COMPARA 14 Y 15: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":5},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":14,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 5  ✓","cap":"RECORRE LOS VECINOS: j = 5","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":5},"o":"","c":[5,6],"e":[],"r":[],"ok":[9],"nc":15,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"15 > 16  ✗","cap":"COMPARA 15 Y 16: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":6},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":15,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 6  ✓","cap":"RECORRE LOS VECINOS: j = 6","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":6},"o":"","c":[6,7],"e":[],"r":[],"ok":[9],"nc":16,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"16 > 18  ✗","cap":"COMPARA 16 Y 18: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":7},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":16,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 7  ✓","cap":"RECORRE LOS VECINOS: j = 7","dl":4},{"l":74,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false,"j":7},"o":"","c":[7,8],"e":[],"r":[],"ok":[9],"nc":17,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"18 > 19  ✗","cap":"COMPARA 18 Y 19: YA ESTÁN EN ORDEN","dl":5},{"l":73,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false},"o":"","c":[],"e":[],"r":[],"ok":[9],"nc":17,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"j = 8  ✗ sale","cap":"RECORRE LOS VECINOS: j = ","dl":4},{"l":83,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20],"i":1,"intercambio":false},"o":"Pasada 2: 8 9 11 13 14 15 16 18 19 20 \n","c":[],"e":[],"r":[],"ok":[8,9],"nc":17,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"!false  ✓","cap":"SIN INTERCAMBIOS EN ESTA PASADA: YA ESTÁ ORDENADO, SE DETIENE","dl":12},{"l":85,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20]},"o":"Sin intercambios en la pasada 2: ya esta ordenado, se detiene.\n","c":[],"e":[],"r":[],"ok":[8,9],"nc":17,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"break","cap":"BREAK: TERMINA ANTES, SIN PASADAS INÚTILES","dl":13},{"l":88,"m":"ordenarOptimizado","v":{"notas":[8,9,11,13,14,15,16,18,19,20]},"o":"","c":[],"e":[],"r":[],"ok":[],"nc":17,"ni":1,"mov":null,"arr":{"nom":"notas","ids":[10,11,12,13,15,14,16,17,18,19],"val":[8,9,11,13,14,15,16,18,19,20],"real":[8,9,11,13,14,15,16,18,19,20]},"lift":{},"n":"","cap":"","dl":16}]},"orden":"invertido","marca":"sacijim · Semana 16","otras":[{"archivo":"registro","url":"registro.html","etiqueta":"1.1 Registro"},{"archivo":"notas","url":"notas.html","etiqueta":"1.2 Notas"},{"archivo":"intercambio","url":"intercambio.html","etiqueta":"1.3 Intercambio"},{"archivo":"burbuja-ascendente","url":"burbuja-ascendente.html","etiqueta":"2.1 Ascendente"},{"archivo":"burbuja-descendente","url":"burbuja-descendente.html","etiqueta":"2.1 Descendente"},{"archivo":"burbuja-optimizado","url":"burbuja-optimizado.html","etiqueta":"2.1 Optimizado"}]};
+const P = D.programa, S = P.pasos, $ = id => document.getElementById(id);
+const PAL = new Set('public static void int boolean new for if else return while break class String true false private var char double final'.split(' '));
+let k = 0, timer = null, vel = 1;
+const VELS = [0.5, 1, 1.5, 2, 4];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function color(l){
+  let o='',re=/("(?:[^"\\]|\\.)*"|'.'|\b\d+\b|\b[A-Za-z_]\w*\b)/g,i=0,x;
+  while((x=re.exec(l))){o+=esc(l.slice(i,x.index));const t=x[0];
+    o+= t[0]=='"'||t[0]=="'"?'<span class="st">'+esc(t)+'</span>':/^\d/.test(t)?'<span class="nu">'+t+'</span>':PAL.has(t)?'<span class="kw">'+t+'</span>':esc(t);
+    i=x.index+t.length}
+  return o+esc(l.slice(i));
+}
+$('lin').innerHTML = P.codigo.map(([n,o,t])=>`<div data-n="${n}"><i>${n}</i><span>${color(t)||' '}</span></div>`).join('');
+$('como').innerHTML = P.como.map(([n,t])=>`<div data-n="${n}"><b>${n}</b><span>${esc(t)}</span></div>`).join('');
+const filas = {}; $('lin').querySelectorAll('div').forEach(d=>filas[d.dataset.n]=d);
+const items = [...$('como').querySelectorAll('div')];
+const escena = $('esc');
+const ids = new Set(); S.forEach(s=>{ if(s.arr) s.arr.ids.forEach(i=>ids.add(i)) });
+const barras = {}; ids.forEach(i=>{ const b=document.createElement('div'); b.className='bar'; b.innerHTML='<span></span>'; b.style.opacity=0; escena.appendChild(b); barras[i]=b });
+const indices = []; for(let i=0;i<12;i++){ const x=document.createElement('div'); x.className='ix'; escena.appendChild(x); indices.push(x) }
+const carro=document.createElement('div'); carro.className='carro'; escena.appendChild(carro);
+const patas=[0,1].map(()=>{const p=document.createElement('div'); p.className='pata'; escena.appendChild(p); return p});
+const pads=[0,1].map(()=>{const p=document.createElement('div'); p.className='pad'; escena.appendChild(p); return p});
+const MAXV = Math.max(1, ...S.flatMap(s=>s.arr?s.arr.val:[]));
+function geom(n){ const W=escena.clientWidth, H=escena.clientHeight, slot=W/n, bw=Math.min(54, slot*.72);
+  return {W,H,slot,bw, x:i=>slot*i+slot/2, h:v=>Math.max(30, 34+(Math.max(0,v)/MAXV)*(H-24-34-96))} }
+function pinza(p){
+  const cx = p.length ? p.reduce((a,q)=>a+q[0],0)/p.length : 20;
+  carro.style.left = cx+'px';
+  patas.forEach((pa,i)=>{ const q = p[Math.min(i,p.length-1)] || [cx, 50];
+    const x0=cx, y0=19, x1=q[0], y1=q[1]-10, len=Math.hypot(x1-x0,y1-y0), ang=Math.atan2(y1-y0,x1-x0)*180/Math.PI;
+    pa.style.left=x0+'px'; pa.style.top=y0+'px'; pa.style.width=len+'px'; pa.style.transform=`rotate(${ang}deg)`;
+    pads[i].style.left=x1+'px'; pads[i].style.top=(y1-2)+'px' });
+}
+function ordenado(v){ let a=true,d=true; for(let i=1;i<v.length;i++){ if(v[i-1]>v[i])a=false; if(v[i-1]<v[i])d=false } return v.length>1&&(a||d) }
+const PUNTEROS = ['i','j','x','y','posicion1','posicion2','posMayor','posMenor','tercero'];
+function dibujar(s){
+  Object.values(barras).forEach(b=>{b.style.opacity=0}); indices.forEach(x=>x.innerHTML='');
+  if(!s.arr){ pinza([]); return }
+  const v=s.arr.val, n=v.length, g=geom(n), cmp=new Set(s.c), wr=new Set(s.e), rd=new Set(s.r), ok=new Set(s.ok||[]), lift=s.lift||{};
+  const burb = /ordenar|burbuja/.test(s.m), fin = P.clase==='SistemaOrdenamiento' && ordenado(v) && !Object.keys(lift).length && (k===S.length-1 || ok.size===n);
+  const cierto = (s.n||'').includes('✓');
+  const pos = {};
+  s.arr.ids.forEach((id,i)=>{ const b=barras[id], h=g.h(v[i]), x=g.x(i), up=lift[id]||0; pos[i]=[x, g.H-24-h-up];
+    let cl='bar'; if(ok.has(i)||fin) cl+=' ok'; if(up) cl+=' rojo'+(up>40?' alto':'');
+    else if(cmp.has(i)) cl+= (cierto && s.c.length===2 && burb) ? ' rojo' : ' cmp'; else if(wr.has(i)||rd.has(i)) cl+=' cmp';
+    b.className=cl; b.style.opacity=1; b.style.width=g.bw+'px'; b.style.height=h+'px'; b.style.transform=`translate(${x-g.bw/2}px,${-up}px)`; b.firstChild.textContent=v[i];
+    const ptr=[]; for(const nom of PUNTEROS) if(s.v[nom]===i && !(burb&&nom==='i')) ptr.push(nom);
+    if(burb && typeof s.v.j==='number' && s.v.j+1===i) ptr.push('j+1');
+    indices[i].style.left=x+'px'; indices[i].innerHTML = ptr.length ? '<b>'+ptr.join(' ')+'</b>' : '['+i+']';
+  });
+  let sel = Object.keys(lift).length ? s.arr.ids.map((id,i)=>lift[id]?i:-1).filter(i=>i>=0) : (s.c.length ? s.c : (s.e.length ? s.e : s.r));
+  if(!sel.length && burb && typeof s.v.j==='number' && s.v.j+1<n) sel=[s.v.j, s.v.j+1];
+  pinza(sel.slice(0,2).map(i=>pos[i]));
+}
+function ir(n){
+  k=Math.max(0,Math.min(n,S.length-1)); const s=S[k];
+  let sg=''; if(P.clase==='SistemaOrdenamiento' && !P.archivo.includes('-')){ for(let i=0;i<=k;i++){ const q=S[i];
+    if(q.m==='ordenarAscendente'||(q.m==='burbuja'&&q.v.ascendente===true)) sg='ASCENDENTE';
+    else if(q.m==='ordenarDescendente'||(q.m==='burbuja'&&q.v.ascendente===false)) sg='DESCENDENTE';
+    else if(q.m==='ordenarOptimizado') sg='OPTIMIZADO' } }
+  $('sub').textContent = P.sub + (sg?' · '+sg:'');
+  $('nc').textContent=s.nc; $('ni').textContent=s.ni;
+  dibujar(s);
+  Object.values(filas).forEach(d=>d.classList.remove('act')); const f=filas[s.dl];
+  if(f){ f.classList.add('act'); const box=$('lin'); const top=f.offsetTop-box.clientHeight/2; if(Math.abs(box.scrollTop-top)>40) box.scrollTop=Math.max(0,top) }
+  items.forEach(d=>d.classList.remove('act')); const it=[...items].reverse().find(d=>+d.dataset.n<=s.dl);
+  if(it){ it.classList.add('act'); const box=$('como'); box.scrollTop=Math.max(0, it.offsetTop-box.clientHeight/3) }
+  let cap=''; for(let i=k;i>=0&&i>k-8;i--){ if(S[i].cap){cap=S[i].cap;break} } $('cap').textContent=cap;
+  const prev = k>0 ? S[k-1].v : {};
+  $('est').innerHTML = Object.entries(s.v).filter(([n,x])=>!Array.isArray(x)&&!(x&&typeof x==='object')).map(([n,x])=>`<span class="${JSON.stringify(prev[n])!==JSON.stringify(x)?'cambio':''}">${esc(n)} = <b>${esc(x)}</b></span>`).join('');
+  let antes=''; for(let i=0;i<k;i++) antes+=S[i].o;
+  const lineas=(antes+s.o).split('\n'), ult=lineas.slice(-6).join('\n'), corte=ult.length-s.o.length;
+  $('sal').innerHTML = '<div>'+(s.o && corte>=0 ? esc(ult.slice(0,corte))+'<span class="nuevo">'+esc(ult.slice(corte))+'</span>' : esc(ult))+'</div>';
+  $('rng').value=k; $('pasoTxt').textContent=`paso ${k+1} / ${S.length}`; $('linTxt').textContent=`línea ${s.dl}`;
+}
+function espera(s){ if(s.lift && Object.keys(s.lift).length) return 950; if(s.c.length) return 900; if(s.e.length) return 800; return 520 }
+function tic(){ if(k>=S.length-1){ pausa(); return } ir(k+1); timer=setTimeout(tic, espera(S[k])/vel) }
+function play(){ if(timer){pausa();return} if(k>=S.length-1) ir(0); $('bPlay').textContent='❚❚'; timer=setTimeout(tic, 350) }
+function pausa(){ clearTimeout(timer); timer=null; $('bPlay').textContent='▶' }
+$('bPlay').onclick=play; $('bSig').onclick=()=>{pausa();ir(k+1)}; $('bAnt').onclick=()=>{pausa();ir(k-1)}; $('bIni').onclick=()=>{pausa();ir(0)};
+$('rng').max=S.length-1; $('rng').oninput=e=>{pausa();ir(+e.target.value)};
+$('bVel').onclick=()=>{ vel=VELS[(VELS.indexOf(vel)+1)%VELS.length]; $('bVel').textContent=vel+'x' };
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){pausa();ir(k+1)} else if(e.key==='ArrowLeft'){pausa();ir(k-1)} else if(e.key===' '){e.preventDefault();play()} });
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(()=>ir(k),120)});
+$('tit').textContent=P.titulo; $('arch').textContent=P.clase+'.java'; $('marca').textContent=D.marca;
+$('otras').innerHTML = D.otras.map(o=>`<a href="${o.url}" class="${o.archivo===P.archivo?'on':''}">${esc(o.etiqueta)}</a>`).join('');
+document.body.classList.add(D.orden);
+ir(0); setTimeout(play, 1100);
+</script>
+</body>
+</html>

@@ -2232,9 +2232,23 @@
                 },
                 {
                   "icono": "SIM",
-                  "titulo": "Simulacion 2.1 · Bubble Sort",
-                  "subtitulo": "Ascendente pasada por pasada, descendente y la version optimizada",
-                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/burbuja.html",
+                  "titulo": "Simulacion 2.1 · Bubble Sort ascendente",
+                  "subtitulo": "Pasada por pasada: el mayor de cada pasada queda al final",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/burbuja-ascendente.html",
+                  "verTexto": "Ver simulacion"
+                },
+                {
+                  "icono": "SIM",
+                  "titulo": "Simulacion 2.1 · Bubble Sort descendente",
+                  "subtitulo": "El mismo algoritmo con el operador < ordena de mayor a menor",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/burbuja-descendente.html",
+                  "verTexto": "Ver simulacion"
+                },
+                {
+                  "icono": "SIM",
+                  "titulo": "Simulacion 2.1 · Bubble Sort optimizado (reto)",
+                  "subtitulo": "Con boolean intercambio se detiene cuando una pasada no cambia nada",
+                  "verUrl": "https://sacijim.github.io/portafolio/simulaciones/semana16/burbuja-optimizado.html",
                   "verTexto": "Ver simulacion"
                 },
                 {
