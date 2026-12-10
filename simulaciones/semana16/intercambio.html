@@ -85,6 +85,8 @@ main{max-width:1240px;margin:14px auto 0;padding:0 16px;display:grid;grid-templa
 @media (min-width:980px){ body.invertido main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)} body.invertido .col.der{order:-1} main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start} .col.der{position:sticky;top:12px} .lin{max-height:calc(52vh - 60px)} .como{max-height:calc(30vh - 60px);min-height:110px} }
 @media (min-width:640px) and (max-width:979px){ main{max-width:760px} }
 @media (max-width:520px){ .ctrl{grid-template-columns:auto auto auto 1fr auto} .ctrl #bIni{display:none} .lin{max-height:360px} }
+.incrustado .otras,.incrustado .marca{display:none}
+body.incrustado{padding-top:12px}
 </style>
 </head>
 <body>
@@ -200,6 +202,7 @@ let rz; window.addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(()
 $('tit').textContent=P.titulo; $('arch').textContent=P.clase+'.java'; $('marca').textContent=D.marca;
 $('otras').innerHTML = D.otras.map(o=>`<a href="${o.url}" class="${o.archivo===P.archivo?'on':''}">${esc(o.etiqueta)}</a>`).join('');
 document.body.classList.add(D.orden);
+if(window.self!==window.top || /incrustado/.test(location.search)) document.body.classList.add('incrustado');
 ir(0); setTimeout(play, 1100);
 </script>
 </body>
