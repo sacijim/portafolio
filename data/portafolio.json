@@ -2566,7 +2566,7 @@
               "titulo": "Desarrollo de proyectos con React",
               "tema": "Cuatro aplicaciones web con React + Vite, hooks personalizados y CSS Modules",
               "descripcion": "Cuatro aplicaciones web. Cada proyecto incluye su infografía, informe, código y diseño para Figma.",
-              "resumenChatbot": "Semana 9 de Taller: cuatro aplicaciones React + Vite con datos en memoria. Proyecto 01 Aula Viva (notas por tipo de evaluación y estudiantes en riesgo), Proyecto 02 FarmaVida (inventario de botica con stock mínimo por producto), Proyecto 03 Dulce Huanca (pastelería con carrito lateral, descuentos y delivery) y Proyecto 04 Bella Studio (salón de belleza con agenda por días). Cada proyecto tiene infografía, informe en PDF y Word, código y diseño para Figma; además hay un manual de instalación.",
+              "resumenChatbot": "Semana 9 de Taller: cuatro aplicaciones React + Vite con datos en memoria. Proyecto 01 Aula Viva (notas por tipo de evaluación y estudiantes en riesgo), Proyecto 02 FarmaVida (inventario de botica con stock mínimo por producto), Proyecto 03 Dulce Huanca (pastelería con carrito lateral, descuentos y delivery) y Proyecto 04 Bella Studio (salón de belleza con agenda por días). Cada proyecto tiene infografía, informe en PDF y Word, código y diseño para Figma; además hay un manual de instalación. | OpenAula: Semana 9 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Fundamentos y configuración del entorno. Temas: tema 1 Desarrollo web full-stack y arquitectura cliente-servidor; tema 2 Instalación y configuración del JDK; tema 3 Instalación y configuración de Apache NetBeans; tema 4 Apache Maven: instalación y funcionamiento; tema 5 Instalación de MySQL y MySQL Workbench; tema 6 Node.js, npm y creación del proyecto React. Este informe reúne los seis temas de la novena semana del proyecto OpenAula, una plataforma educativa web que permite administrar cursos, lecciones, evaluaciones y el avance de cada estudiante. La plataforma toma como referencia funcional a una academia virtual con roles de administrador, instructor y estudiante. Antes de escribir código es necesario entender cómo se organiza una aplicación web y preparar el entorno de trabajo. Por eso la semana comienza con la arquitectura cliente-servidor y continúa con la instalación del JDK, Apache NetBeans, Apache Maven, MySQL con MySQL Workbench y Node.js con React. Cada tema se explica con una analogía sencilla, los pasos de instalación y la forma de comprobar que la herramienta quedó lista.",
               "explicacionTecnica": "Proyecto 01: Componentes: App, useEstudiantes, Sidebar + StudentSummary, StudentForm (Modal), StudentSearch, StudentList / StudentItem, GradePanel. Métodos de arreglos: reduce() (promedio individual y del aula), map() (editar estudiante y agregar notas), filter() (búsqueda, carrera y eliminar), find() (estudiante con el panel abierto), some() (código repetido). Validaciones: código de 10 dígitos sin repetir; nombres y apellidos sin números ni símbolos; carrera obligatoria; nota entre 0 y 20. Proyecto 02: Componentes: App, useInventario, InventorySummary, ProductFilters, ProductTable, StockControl, ProductForm. Métodos de arreglos: reduce() (valor del inventario y unidades), filter() (categoría, búsqueda y alertas), sort() (ordenar por nombre, stock o precio), map() (actualizar producto o stock), some() (código de barras repetido). Validaciones: código de 6 dígitos único; precio mayor que 0; stock entero desde 0 y mínimo desde 1; salida que no deja el stock en negativo. Proyecto 03: Componentes: App, useCarrito, ProductCatalog, ProductCard, ShoppingCart, CartItem, CheckoutSummary. Métodos de arreglos: find() (producto y línea del carrito), reduce() (subtotal y unidades), map() (cantidades y descuento de stock), filter() (categoría, búsqueda y quitar). Validaciones: cantidad entre 1 y el stock; productos agotados sin botón; nombre del cliente obligatorio; montos con dos decimales. Proyecto 04: Componentes: App, useReservas, AppointmentForm, ClientField, ServiceSelector, AppointmentList, AppointmentSummary. Métodos de arreglos: some() (horario tomado y celular repetido), find() (clienta y servicio de cada cita), filter() (fecha, estado y búsqueda), sort() (orden cronológico), reduce() (ingresos de citas activas). Validaciones: nombre y apellido de la clienta; celular de 9 dígitos único; fecha no pasada; horario libre y servicio obligatorio.",
               "abierta": true,
               "baseUrl": "https://github.com/sacijim/portafolio/releases/download/semana09-taller/",
@@ -2768,6 +2768,73 @@
                       "descargarTexto": "Descargar Word"
                     }
                   ]
+                },
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 09: Fundamentos y configuración del entorno",
+                  "abierto": false,
+                  "descripcion": "6 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S09_T1.png",
+                      "archivo": "S09_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Desarrollo web full-stack y arquitectura cliente-servidor",
+                      "alt": "Infografía: Desarrollo web full-stack y arquitectura cliente-servidor",
+                      "lightboxTitle": "Semana 9 · OpenAula · Tema 1: Desarrollo web full-stack y arquitectura cliente-servidor"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S09_T2.png",
+                      "archivo": "S09_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "Instalación y configuración del JDK",
+                      "alt": "Infografía: Instalación y configuración del JDK",
+                      "lightboxTitle": "Semana 9 · OpenAula · Tema 2: Instalación y configuración del JDK"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S09_T3.png",
+                      "archivo": "S09_T3.png",
+                      "titulo": "Infografía tema 3",
+                      "subtitulo": "Instalación y configuración de Apache NetBeans",
+                      "alt": "Infografía: Instalación y configuración de Apache NetBeans",
+                      "lightboxTitle": "Semana 9 · OpenAula · Tema 3: Instalación y configuración de Apache NetBeans"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S09_T4.png",
+                      "archivo": "S09_T4.png",
+                      "titulo": "Infografía tema 4",
+                      "subtitulo": "Apache Maven: instalación y funcionamiento",
+                      "alt": "Infografía: Apache Maven: instalación y funcionamiento",
+                      "lightboxTitle": "Semana 9 · OpenAula · Tema 4: Apache Maven: instalación y funcionamiento"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S09_T5.png",
+                      "archivo": "S09_T5.png",
+                      "titulo": "Infografía tema 5",
+                      "subtitulo": "Instalación de MySQL y MySQL Workbench",
+                      "alt": "Infografía: Instalación de MySQL y MySQL Workbench",
+                      "lightboxTitle": "Semana 9 · OpenAula · Tema 5: Instalación de MySQL y MySQL Workbench"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S09_T6.png",
+                      "archivo": "S09_T6.png",
+                      "titulo": "Infografía tema 6",
+                      "subtitulo": "Node.js, npm y creación del proyecto React",
+                      "alt": "Infografía: Node.js, npm y creación del proyecto React",
+                      "lightboxTitle": "Semana 9 · OpenAula · Tema 6: Node.js, npm y creación del proyecto React"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 09",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S09_OpenAula-Informe-Semana09.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S09_OpenAula-Informe-Semana09.docx",
+                      "descargarTexto": "Descargar Word"
+                    }
+                  ]
                 }
               ]
             },
@@ -2778,7 +2845,7 @@
               "titulo": "Ruta Full-Stack: 55 lecciones en infografías",
               "tema": "Java JDK, NetBeans, Maven, Tomcat, Spring Boot, React, MySQL y Docker",
               "descripcion": "Curso 'Ruta Full-Stack: de cero a tu Campus Virtual en producción' en 56 infografías: mapa del curso y una por lección, agrupadas por etapa.",
-              "resumenChatbot": "Semana 10 de Taller: 56 infografías (mapa + 55 lecciones) del curso 'Ruta Full-Stack: de cero a tu Campus Virtual en producción'. Siete etapas: preparar el taller, pensar los datos en MySQL, Java para principiantes, backend con Spring Boot (JPA, paginación, subida de imágenes, Spring Security, JWT con roles, JUnit 5), Tomcat, frontend con React y producción con Docker, Nginx y certificados verificables. Referencia: plataformaacademy.tech.",
+              "resumenChatbot": "Semana 10 de Taller: 56 infografías (mapa + 55 lecciones) del curso 'Ruta Full-Stack: de cero a tu Campus Virtual en producción'. Siete etapas: preparar el taller, pensar los datos en MySQL, Java para principiantes, backend con Spring Boot (JPA, paginación, subida de imágenes, Spring Security, JWT con roles, JUnit 5), Tomcat, frontend con React y producción con Docker, Nginx y certificados verificables. Referencia: plataformaacademy.tech. | OpenAula: Semana 10 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Diseño y creación de la base de datos. Temas: tema 1 Fundamentos de bases de datos relacionales; tema 2 Modelo entidad-relación de OpenAula; tema 3 Creación de la base de datos en MySQL; tema 4 Tablas, relaciones, claves primarias y foráneas; tema 5 Consultas SQL: INSERT, SELECT, UPDATE y DELETE. La décima semana se dedica a la base de datos de OpenAula. Una buena base de datos es como los cimientos de un edificio: si están bien diseñados, todo lo que se construya encima será estable; si fallan, los errores aparecen en todas las pantallas. El informe parte de los fundamentos del modelo relacional, presenta el modelo entidad-relación de la plataforma, explica la creación de la base de datos y de sus veinte tablas con claves y restricciones, y termina con las consultas SQL de inserción, lectura, actualización y eliminación. Los resultados mostrados provienen de ejecutar los scripts del proyecto en MySQL.",
               "explicacionTecnica": "Cada infografía incluye objetivo, analogía de cocina, biblioteca o mercado, palabras clave, paso a paso, código real (MySQL 8, Java 21, Spring Boot 3, axios, React Router 7, Dockerfile multi-etapa y docker compose), un error común, un consejo y un reto aplicado al proyecto campus-virtual.",
               "abierta": false,
               "archivos": [
@@ -3234,6 +3301,245 @@
                     }
                   ]
                 }
+              ],
+              "proyectos": [
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 10: Diseño y creación de la base de datos",
+                  "abierto": false,
+                  "descripcion": "5 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S10_T1.png",
+                      "archivo": "S10_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Fundamentos de bases de datos relacionales",
+                      "alt": "Infografía: Fundamentos de bases de datos relacionales",
+                      "lightboxTitle": "Semana 10 · OpenAula · Tema 1: Fundamentos de bases de datos relacionales"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S10_T2.png",
+                      "archivo": "S10_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "Modelo entidad-relación de OpenAula",
+                      "alt": "Infografía: Modelo entidad-relación de OpenAula",
+                      "lightboxTitle": "Semana 10 · OpenAula · Tema 2: Modelo entidad-relación de OpenAula"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S10_T3.png",
+                      "archivo": "S10_T3.png",
+                      "titulo": "Infografía tema 3",
+                      "subtitulo": "Creación de la base de datos en MySQL",
+                      "alt": "Infografía: Creación de la base de datos en MySQL",
+                      "lightboxTitle": "Semana 10 · OpenAula · Tema 3: Creación de la base de datos en MySQL"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S10_T4.png",
+                      "archivo": "S10_T4.png",
+                      "titulo": "Infografía tema 4",
+                      "subtitulo": "Tablas, relaciones, claves primarias y foráneas",
+                      "alt": "Infografía: Tablas, relaciones, claves primarias y foráneas",
+                      "lightboxTitle": "Semana 10 · OpenAula · Tema 4: Tablas, relaciones, claves primarias y foráneas"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S10_T5.png",
+                      "archivo": "S10_T5.png",
+                      "titulo": "Infografía tema 5",
+                      "subtitulo": "Consultas SQL: INSERT, SELECT, UPDATE y DELETE",
+                      "alt": "Infografía: Consultas SQL: INSERT, SELECT, UPDATE y DELETE",
+                      "lightboxTitle": "Semana 10 · OpenAula · Tema 5: Consultas SQL: INSERT, SELECT, UPDATE y DELETE"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S10_OpenAula-Diagrama-ER.png",
+                      "archivo": "S10_OpenAula-Diagrama-ER.png",
+                      "titulo": "Diagrama entidad-relación",
+                      "subtitulo": "Las 21 tablas de OpenAula (Graphviz)",
+                      "alt": "Diagrama entidad-relación de OpenAula",
+                      "lightboxTitle": "Semana 10 · OpenAula · Diagrama ER"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 10",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S10_OpenAula-Informe-Semana10.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S10_OpenAula-Informe-Semana10.docx",
+                      "descargarTexto": "Descargar Word"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "u3-semana-11",
+              "numero": 11,
+              "badge": "Semana 11",
+              "openaula": true,
+              "titulo": "OpenAula: Fundamentos de Java y Maven",
+              "tema": "Fundamentos de programación con Java; Clases, objetos, atributos y métodos; Encapsulamiento, herencia y polimorfismo; Colecciones, excepciones y POO; Proyectos Java con Apache Maven",
+              "descripcion": "Informe de la semana con todos sus temas y una infografía por tema, aplicados al proyecto OpenAula.",
+              "resumenChatbot": "Semana 11 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Fundamentos de Java y Maven. Temas: tema 1 Fundamentos de programación con Java; tema 2 Clases, objetos, atributos y métodos; tema 3 Encapsulamiento, herencia y polimorfismo; tema 4 Colecciones, excepciones y POO; tema 5 Proyectos Java con Apache Maven. La undécima semana se centra en el lenguaje Java, que es la base del backend de OpenAula. Antes de usar Spring Boot conviene dominar los conceptos con los que está construido: clases, objetos, encapsulamiento, herencia, polimorfismo, colecciones y excepciones. Para practicar se desarrolló el proyecto Maven semana11-poo, un programa de consola que modela una versión simplificada de la plataforma: personas, estudiantes, instructores, cursos y lecciones. Todo el código citado en este informe pertenece a ese proyecto y la salida mostrada se obtuvo al ejecutarlo.",
+              "explicacionTecnica": "Java organiza el código en clases y objetos. Las clases del proyecto de práctica (Persona, Estudiante, Instructor, Curso y Leccion) anticipan las entidades que el backend guarda en MySQL. El encapsulamiento protege la validez de los datos, la herencia evita repetir código y el polimorfismo permite tratar de forma uniforme objetos distintos. Las colecciones y las excepciones completan las herramientas necesarias para modelar reglas reales, como el límite de cupos. Maven estandariza la estructura y la compilación, de modo que el mismo proyecto se abre en NetBeans, se compila desde la terminal y se empaqueta en un archivo ejecutable.",
+              "abierta": false,
+              "proyectos": [
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 11: Fundamentos de Java y Maven",
+                  "abierto": true,
+                  "descripcion": "5 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S11_T1.png",
+                      "archivo": "S11_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Fundamentos de programación con Java",
+                      "alt": "Infografía: Fundamentos de programación con Java",
+                      "lightboxTitle": "Semana 11 · OpenAula · Tema 1: Fundamentos de programación con Java"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S11_T2.png",
+                      "archivo": "S11_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "Clases, objetos, atributos y métodos",
+                      "alt": "Infografía: Clases, objetos, atributos y métodos",
+                      "lightboxTitle": "Semana 11 · OpenAula · Tema 2: Clases, objetos, atributos y métodos"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S11_T3.png",
+                      "archivo": "S11_T3.png",
+                      "titulo": "Infografía tema 3",
+                      "subtitulo": "Encapsulamiento, herencia y polimorfismo",
+                      "alt": "Infografía: Encapsulamiento, herencia y polimorfismo",
+                      "lightboxTitle": "Semana 11 · OpenAula · Tema 3: Encapsulamiento, herencia y polimorfismo"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S11_T4.png",
+                      "archivo": "S11_T4.png",
+                      "titulo": "Infografía tema 4",
+                      "subtitulo": "Colecciones, excepciones y POO",
+                      "alt": "Infografía: Colecciones, excepciones y POO",
+                      "lightboxTitle": "Semana 11 · OpenAula · Tema 4: Colecciones, excepciones y POO"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S11_T5.png",
+                      "archivo": "S11_T5.png",
+                      "titulo": "Infografía tema 5",
+                      "subtitulo": "Proyectos Java con Apache Maven",
+                      "alt": "Infografía: Proyectos Java con Apache Maven",
+                      "lightboxTitle": "Semana 11 · OpenAula · Tema 5: Proyectos Java con Apache Maven"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 11",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S11_OpenAula-Informe-Semana11.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S11_OpenAula-Informe-Semana11.docx",
+                      "descargarTexto": "Descargar Word"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "u3-semana-12",
+              "numero": 12,
+              "badge": "Semana 12",
+              "openaula": true,
+              "titulo": "OpenAula: Desarrollo del backend con Spring Boot",
+              "tema": "Introducción a Spring Boot y primer proyecto; Estructura de un proyecto Spring Boot y patrón MVC; Creación de entidades y conexión con MySQL; Repositorios con Spring Data JPA; Servicios y reglas de negocio; Controladores y API REST; Operaciones CRUD; Validación de datos, excepciones y pruebas de API",
+              "descripcion": "Informe de la semana con todos sus temas y una infografía por tema, aplicados al proyecto OpenAula.",
+              "resumenChatbot": "Semana 12 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Desarrollo del backend con Spring Boot. Temas: tema 1 Introducción a Spring Boot y primer proyecto; tema 2 Estructura de un proyecto Spring Boot y patrón MVC; tema 3 Creación de entidades y conexión con MySQL; tema 4 Repositorios con Spring Data JPA; tema 5 Servicios y reglas de negocio; tema 6 Controladores y API REST; tema 7 Operaciones CRUD; tema 8 Validación de datos, excepciones y pruebas de API. La duodécima semana construye el backend de OpenAula con Spring Boot. El backend es la cocina del restaurante: recibe los pedidos del frontend, decide si se pueden atender, consulta la base de datos y devuelve la respuesta en formato JSON. El informe recorre los ocho temas de la guía: la creación del proyecto, su estructura por capas, las entidades conectadas a MySQL, los repositorios, los servicios con las reglas de negocio, los controladores REST, las operaciones CRUD y, finalmente, la validación de datos, el manejo de errores y las pruebas de la API. El código citado se extrae directamente del proyecto y las respuestas mostradas se obtuvieron al probar la API en ejecución.",
+              "explicacionTecnica": "Spring Boot permitió levantar un backend completo con un servidor Tomcat embebido y una configuración mínima, leyendo los datos sensibles desde variables de entorno. La separación en controladores, servicios, repositorios y modelo mantiene cada responsabilidad en su lugar: el controlador atiende, el servicio decide y el repositorio guarda. Las reglas de negocio quedaron concentradas y son fáciles de probar. La validación en los DTO, las excepciones propias y el manejador global hacen que la API responda siempre con mensajes claros y códigos HTTP correctos, sin exponer información interna.",
+              "abierta": false,
+              "proyectos": [
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 12: Desarrollo del backend con Spring Boot",
+                  "abierto": true,
+                  "descripcion": "8 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T1.png",
+                      "archivo": "S12_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Introducción a Spring Boot y primer proyecto",
+                      "alt": "Infografía: Introducción a Spring Boot y primer proyecto",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 1: Introducción a Spring Boot y primer proyecto"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T2.png",
+                      "archivo": "S12_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "Estructura de un proyecto Spring Boot y patrón MVC",
+                      "alt": "Infografía: Estructura de un proyecto Spring Boot y patrón MVC",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 2: Estructura de un proyecto Spring Boot y patrón MVC"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T3.png",
+                      "archivo": "S12_T3.png",
+                      "titulo": "Infografía tema 3",
+                      "subtitulo": "Creación de entidades y conexión con MySQL",
+                      "alt": "Infografía: Creación de entidades y conexión con MySQL",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 3: Creación de entidades y conexión con MySQL"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T4.png",
+                      "archivo": "S12_T4.png",
+                      "titulo": "Infografía tema 4",
+                      "subtitulo": "Repositorios con Spring Data JPA",
+                      "alt": "Infografía: Repositorios con Spring Data JPA",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 4: Repositorios con Spring Data JPA"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T5.png",
+                      "archivo": "S12_T5.png",
+                      "titulo": "Infografía tema 5",
+                      "subtitulo": "Servicios y reglas de negocio",
+                      "alt": "Infografía: Servicios y reglas de negocio",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 5: Servicios y reglas de negocio"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T6.png",
+                      "archivo": "S12_T6.png",
+                      "titulo": "Infografía tema 6",
+                      "subtitulo": "Controladores y API REST",
+                      "alt": "Infografía: Controladores y API REST",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 6: Controladores y API REST"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T7.png",
+                      "archivo": "S12_T7.png",
+                      "titulo": "Infografía tema 7",
+                      "subtitulo": "Operaciones CRUD",
+                      "alt": "Infografía: Operaciones CRUD",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 7: Operaciones CRUD"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_T8.png",
+                      "archivo": "S12_T8.png",
+                      "titulo": "Infografía tema 8",
+                      "subtitulo": "Validación de datos, excepciones y pruebas de API",
+                      "alt": "Infografía: Validación de datos, excepciones y pruebas de API",
+                      "lightboxTitle": "Semana 12 · OpenAula · Tema 8: Validación de datos, excepciones y pruebas de API"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 12",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S12_OpenAula-Informe-Semana12.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S12_OpenAula-Informe-Semana12.docx",
+                      "descargarTexto": "Descargar Word"
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -3243,8 +3549,294 @@
           "dot": "U4",
           "titulo": "Unidad 4",
           "meta": "Semanas 13 a 16",
-          "abierta": false,
-          "semanas": []
+          "abierta": true,
+          "semanas": [
+            {
+              "id": "u4-semana-13",
+              "numero": 13,
+              "badge": "Semana 13",
+              "openaula": true,
+              "titulo": "OpenAula: Desarrollo del frontend con React",
+              "tema": "Introducción a React y creación del proyecto; Componentes, JSX, props y estado; Formularios, eventos y validaciones; Navegación con React Router y diseño de interfaces",
+              "descripcion": "Informe de la semana con todos sus temas y una infografía por tema, aplicados al proyecto OpenAula.",
+              "resumenChatbot": "Semana 13 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Desarrollo del frontend con React. Temas: tema 1 Introducción a React y creación del proyecto; tema 2 Componentes, JSX, props y estado; tema 3 Formularios, eventos y validaciones; tema 4 Navegación con React Router y diseño de interfaces. La decimotercera semana construye el frontend de OpenAula con React, la capa que el usuario ve y con la que interactúa. Si el backend es la cocina, el frontend es el salón del restaurante: debe ser claro, ordenado y llevar cada pedido al lugar correcto. El informe explica la creación del proyecto con Vite, los conceptos de componentes, JSX, props y estado, el manejo de formularios, eventos y validaciones, y la navegación con React Router junto con el diseño de la interfaz. Las capturas corresponden a la aplicación en ejecución conectada al backend de la Semana 12.",
+              "explicacionTecnica": "React permitió construir la interfaz con componentes reutilizables: la misma tarjeta de curso, las mismas ventanas modales y el mismo hook de consulta sirven en varias pantallas. Los formularios controlados y la doble validación ofrecen al usuario mensajes inmediatos sin renunciar a la protección del servidor. React Router y la plantilla común dan a cada rol una navegación coherente; las rutas protegidas mejoran la experiencia, mientras que la seguridad real permanece en el backend.",
+              "abierta": false,
+              "proyectos": [
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 13: Desarrollo del frontend con React",
+                  "abierto": true,
+                  "descripcion": "4 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S13_T1.png",
+                      "archivo": "S13_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Introducción a React y creación del proyecto",
+                      "alt": "Infografía: Introducción a React y creación del proyecto",
+                      "lightboxTitle": "Semana 13 · OpenAula · Tema 1: Introducción a React y creación del proyecto"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S13_T2.png",
+                      "archivo": "S13_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "Componentes, JSX, props y estado",
+                      "alt": "Infografía: Componentes, JSX, props y estado",
+                      "lightboxTitle": "Semana 13 · OpenAula · Tema 2: Componentes, JSX, props y estado"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S13_T3.png",
+                      "archivo": "S13_T3.png",
+                      "titulo": "Infografía tema 3",
+                      "subtitulo": "Formularios, eventos y validaciones",
+                      "alt": "Infografía: Formularios, eventos y validaciones",
+                      "lightboxTitle": "Semana 13 · OpenAula · Tema 3: Formularios, eventos y validaciones"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S13_T4.png",
+                      "archivo": "S13_T4.png",
+                      "titulo": "Infografía tema 4",
+                      "subtitulo": "Navegación con React Router y diseño de interfaces",
+                      "alt": "Infografía: Navegación con React Router y diseño de interfaces",
+                      "lightboxTitle": "Semana 13 · OpenAula · Tema 4: Navegación con React Router y diseño de interfaces"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 13",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S13_OpenAula-Informe-Semana13.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S13_OpenAula-Informe-Semana13.docx",
+                      "descargarTexto": "Descargar Word"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "u4-semana-14",
+              "numero": 14,
+              "badge": "Semana 14",
+              "openaula": true,
+              "titulo": "OpenAula: Integración full-stack",
+              "tema": "Conexión de React con Spring Boot mediante Axios; CRUD completo desde React",
+              "descripcion": "Informe de la semana con todos sus temas y una infografía por tema, aplicados al proyecto OpenAula.",
+              "resumenChatbot": "Semana 14 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Integración full-stack. Temas: tema 1 Conexión de React con Spring Boot mediante Axios; tema 2 CRUD completo desde React. La decimocuarta semana une las dos mitades del proyecto: el frontend en React y el backend en Spring Boot. Hasta aquí cada capa funcionaba por separado; ahora el salón y la cocina del restaurante trabajan juntos y cada pedido llega, se procesa y vuelve con su respuesta. Se explica cómo React se comunica con la API mediante Axios y cómo se implementa el CRUD completo desde la interfaz, con confirmaciones, avisos y manejo de errores.",
+              "explicacionTecnica": "Un único cliente Axios con interceptores centraliza la dirección del backend, el envío del token y la reacción ante sesiones vencidas, lo que simplifica cada pantalla. Todas las pantallas de administración siguen el mismo patrón de listar, crear, editar y eliminar, con confirmación y avisos, lo que da una experiencia consistente. La configuración CORS del backend garantiza que solo el frontend de OpenAula pueda usar la API desde el navegador.",
+              "abierta": false,
+              "proyectos": [
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 14: Integración full-stack",
+                  "abierto": true,
+                  "descripcion": "2 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S14_T1.png",
+                      "archivo": "S14_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Conexión de React con Spring Boot mediante Axios",
+                      "alt": "Infografía: Conexión de React con Spring Boot mediante Axios",
+                      "lightboxTitle": "Semana 14 · OpenAula · Tema 1: Conexión de React con Spring Boot mediante Axios"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S14_T2.png",
+                      "archivo": "S14_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "CRUD completo desde React",
+                      "alt": "Infografía: CRUD completo desde React",
+                      "lightboxTitle": "Semana 14 · OpenAula · Tema 2: CRUD completo desde React"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 14",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S14_OpenAula-Informe-Semana14.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S14_OpenAula-Informe-Semana14.docx",
+                      "descargarTexto": "Descargar Word"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "u4-semana-15",
+              "numero": 15,
+              "badge": "Semana 15",
+              "openaula": true,
+              "titulo": "OpenAula: Seguridad y funcionalidades avanzadas",
+              "tema": "Autenticación, autorización, roles, Spring Security y JWT; Gestión educativa, permisos y protección de rutas",
+              "descripcion": "Informe de la semana con todos sus temas y una infografía por tema, aplicados al proyecto OpenAula.",
+              "resumenChatbot": "Semana 15 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Seguridad y funcionalidades avanzadas. Temas: tema 1 Autenticación, autorización, roles, Spring Security y JWT; tema 2 Gestión educativa, permisos y protección de rutas. La decimoquinta semana protege la plataforma. Una aplicación educativa guarda datos personales, notas y materiales, por lo que debe saber con certeza quién es cada persona (autenticación) y qué puede hacer (autorización). OpenAula permite iniciar sesión con cuentas de Google y de Microsoft para todos los roles, emite su propia credencial JWT y revisa en el servidor los permisos de cada operación. El informe también describe las defensas contra los ataques de inyección (SQL y código en el navegador) y cómo las funciones de gestión educativa se adaptan a cada rol.",
+              "explicacionTecnica": "El inicio de sesión con Google y Microsoft mediante OAuth 2.0 evita que OpenAula almacene contraseñas, y el JWT firmado permite una API sin sesiones en el servidor. Los permisos se verifican en tres niveles: la matriz de roles, la anotación @PreAuthorize en cada operación y la comprobación de propiedad en los servicios. La interfaz solo refleja esas reglas. Las consultas parametrizadas, la validación de entradas, el escapado de React, la CSP y el manejo seguro de archivos forman una defensa en capas contra los ataques de inyección. Las funciones de gestión educativa (certificados verificables, estadísticas por curso, notificaciones e instructores colaboradores) se apoyan en las mismas reglas de permisos y propiedad, por lo que cada rol ve y hace solo lo que le corresponde. Los cursos de pago delegan el cobro en Mercado Pago: OpenAula no maneja datos de tarjetas y solo matricula después de confirmar cada pago directamente con Mercado Pago.",
+              "abierta": false,
+              "proyectos": [
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 15: Seguridad y funcionalidades avanzadas",
+                  "abierto": true,
+                  "descripcion": "2 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S15_T1.png",
+                      "archivo": "S15_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Autenticación, autorización, roles, Spring Security y JWT",
+                      "alt": "Infografía: Autenticación, autorización, roles, Spring Security y JWT",
+                      "lightboxTitle": "Semana 15 · OpenAula · Tema 1: Autenticación, autorización, roles, Spring Security y JWT"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S15_T2.png",
+                      "archivo": "S15_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "Gestión educativa, permisos y protección de rutas",
+                      "alt": "Infografía: Gestión educativa, permisos y protección de rutas",
+                      "lightboxTitle": "Semana 15 · OpenAula · Tema 2: Gestión educativa, permisos y protección de rutas"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 15",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S15_OpenAula-Informe-Semana15.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S15_OpenAula-Informe-Semana15.docx",
+                      "descargarTexto": "Descargar Word"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "u4-semana-16",
+              "numero": 16,
+              "badge": "Semana 16",
+              "openaula": true,
+              "titulo": "OpenAula: Pruebas y despliegue a producción",
+              "tema": "Pruebas integrales y preparación de la aplicación; Generación de artefactos de producción; Introducción a Docker y Docker Compose; Contenerización de React, Spring Boot y MySQL; Variables de entorno y persistencia de datos; Servidor de producción, dominio y HTTPS en un VPS; Informe final: manual de usuario; Entrega del código fuente",
+              "descripcion": "Informe de la semana con todos sus temas y una infografía por tema, aplicados al proyecto OpenAula.",
+              "resumenChatbot": "Semana 16 de Taller (proyecto OpenAula, plataforma educativa con Java 21, Spring Boot, React, MySQL y Tomcat, publicada en https://openaula.cieker.xyz): Pruebas y despliegue a producción. Temas: tema 1 Pruebas integrales y preparación de la aplicación; tema 2 Generación de artefactos de producción; tema 3 Introducción a Docker y Docker Compose; tema 4 Contenerización de React, Spring Boot y MySQL; tema 5 Variables de entorno y persistencia de datos; tema 6 Servidor de producción, dominio y HTTPS en un VPS; tema 7 Informe final: manual de usuario; tema 8 Entrega del código fuente. La última semana lleva OpenAula del computador del desarrollador a un servidor de producción. Como en el ensayo general antes del estreno, primero se prueba todo, luego se empaqueta y finalmente se publica en Internet con un dominio y conexión segura HTTPS. El informe cubre las pruebas, los artefactos de producción, Docker y Docker Compose, la contenerización de las tres capas, las variables de entorno y la persistencia de datos, el procedimiento de despliegue en un servidor privado virtual (VPS), y la entrega del manual de usuario y del código fuente.",
+              "explicacionTecnica": "Las pruebas automáticas y la prueba integral por roles confirmaron que la autenticación, los permisos, la validación y la protección contra inyección funcionan antes de publicar. Docker y Docker Compose no son obligatorios, pero sí recomendables: hacen que OpenAula se instale con un solo comando y funcione igual en cualquier servidor, con la base de datos aislada y los datos protegidos en volúmenes. Con un servidor privado virtual, un dominio propio y certificados de Let's Encrypt, OpenAula quedó publicada con HTTPS en https://openaula.cieker.xyz, con inicio de sesión de Google y Microsoft funcionando y Nginx como única puerta de entrada delante del stack del proyecto.",
+              "abierta": true,
+              "proyectos": [
+                {
+                  "id": "openaula",
+                  "titulo": "OpenAula · Semana 16: Pruebas y despliegue a producción",
+                  "abierto": true,
+                  "descripcion": "8 temas de la guía aplicados a la plataforma educativa OpenAula: un informe con todos los temas y una infografía por tema.",
+                  "items": [
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T1.png",
+                      "archivo": "S16_T1.png",
+                      "titulo": "Infografía tema 1",
+                      "subtitulo": "Pruebas integrales y preparación de la aplicación",
+                      "alt": "Infografía: Pruebas integrales y preparación de la aplicación",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 1: Pruebas integrales y preparación de la aplicación"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T2.png",
+                      "archivo": "S16_T2.png",
+                      "titulo": "Infografía tema 2",
+                      "subtitulo": "Generación de artefactos de producción",
+                      "alt": "Infografía: Generación de artefactos de producción",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 2: Generación de artefactos de producción"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T3.png",
+                      "archivo": "S16_T3.png",
+                      "titulo": "Infografía tema 3",
+                      "subtitulo": "Introducción a Docker y Docker Compose",
+                      "alt": "Infografía: Introducción a Docker y Docker Compose",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 3: Introducción a Docker y Docker Compose"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T4.png",
+                      "archivo": "S16_T4.png",
+                      "titulo": "Infografía tema 4",
+                      "subtitulo": "Contenerización de React, Spring Boot y MySQL",
+                      "alt": "Infografía: Contenerización de React, Spring Boot y MySQL",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 4: Contenerización de React, Spring Boot y MySQL"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T5.png",
+                      "archivo": "S16_T5.png",
+                      "titulo": "Infografía tema 5",
+                      "subtitulo": "Variables de entorno y persistencia de datos",
+                      "alt": "Infografía: Variables de entorno y persistencia de datos",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 5: Variables de entorno y persistencia de datos"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T6.png",
+                      "archivo": "S16_T6.png",
+                      "titulo": "Infografía tema 6",
+                      "subtitulo": "Servidor de producción, dominio y HTTPS en un VPS",
+                      "alt": "Infografía: Servidor de producción, dominio y HTTPS en un VPS",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 6: Servidor de producción, dominio y HTTPS en un VPS"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T7.png",
+                      "archivo": "S16_T7.png",
+                      "titulo": "Infografía tema 7",
+                      "subtitulo": "Informe final: manual de usuario",
+                      "alt": "Infografía: Informe final: manual de usuario",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 7: Informe final: manual de usuario"
+                    },
+                    {
+                      "url": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_T8.png",
+                      "archivo": "S16_T8.png",
+                      "titulo": "Infografía tema 8",
+                      "subtitulo": "Entrega del código fuente",
+                      "alt": "Infografía: Entrega del código fuente",
+                      "lightboxTitle": "Semana 16 · OpenAula · Tema 8: Entrega del código fuente"
+                    }
+                  ],
+                  "archivos": [
+                    {
+                      "icono": "PDF",
+                      "titulo": "Informe de la Semana 16",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S16_OpenAula-Informe-Semana16.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_OpenAula-Informe-Semana16.docx",
+                      "descargarTexto": "Descargar Word"
+                    },
+                    {
+                      "icono": "PDF",
+                      "titulo": "Manual de usuario de OpenAula",
+                      "subtitulo": "Ver en PDF · descargar en Word",
+                      "verUrl": "pdfs/S16_OpenAula-Manual-de-usuario.pdf",
+                      "verTexto": "Ver PDF",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_OpenAula-Manual-de-usuario.docx",
+                      "descargarTexto": "Descargar Word"
+                    },
+                    {
+                      "icono": "ZIP",
+                      "titulo": "Código fuente de OpenAula",
+                      "subtitulo": "Spring Boot, React, MySQL, Nginx y Docker Compose · ver README.md",
+                      "verUrl": "https://github.com/sacijim/portafolio/releases/tag/openaula-taller",
+                      "verTexto": "Ver en GitHub",
+                      "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/openaula-taller/S16_OpenAula_codigo_fuente.zip",
+                      "descargarTexto": "Descargar .zip"
+                    },
+                    {
+                      "icono": "WEB",
+                      "titulo": "OpenAula publicada",
+                      "subtitulo": "https://openaula.cieker.xyz · HTTPS",
+                      "verUrl": "https://openaula.cieker.xyz",
+                      "verTexto": "Abrir sitio"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "unidad-integral",
