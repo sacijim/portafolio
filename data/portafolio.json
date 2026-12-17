@@ -2202,10 +2202,10 @@
               "numero": 16,
               "badge": "Semana 16",
               "titulo": "Tema: Metodos de ordenamiento de datos con Java",
-              "tema": "Modulo 1 (ordenar, arreglos, comparar e intercambiar) y Bubble Sort con simulacion interactiva",
-              "descripcion": "Entregas de la semana: 4 simulaciones animadas linea por linea (una por programa de la guia) y el codigo fuente en NetBeans.",
-              "resumenChatbot": "Semana 16 de Algoritmos (guia \"Semana 15 - Metodos de ordenamiento de datos utilizando Java\"): Modulo 1 fundamentos del ordenamiento (leccion 1.1 que es ordenar, 1.2 arreglos y como recorrerlos, 1.3 comparar, intercambiar con variable auxiliar y organizar) y Modulo 2 leccion 2.1 Bubble Sort. Proyecto NetBeans OrdenamientoDatos solo con las clases que pide la guia: RegistroCalificaciones (registro de 5 notas y reto mayor/menor sin ordenar), SistemaNotas (crear, recorrer con .length, modificar la nota del tercer estudiante y reto), SistemaIntercambio (comparar posiciones 0 y 1, intercambiar con temporal, metodo intercambiar para las posiciones 2 y 3 y reto comparar dos numeros) y SistemaOrdenamiento (Bubble Sort de 10 notas: ascendente mostrando cada pasada, descendente, metodos mostrarNotas, ordenarAscendente y ordenarDescendente y reto del Bubble Sort optimizado con una variable booleana que se detiene cuando una pasada no hace intercambios); cada clase se ejecuta con Shift+F6. En el portafolio hay 4 simulaciones animadas (una por programa): barras con una pinza que toma los elementos que se comparan, el intercambio con la variable auxiliar en 3 pasos (la barra sube a auxiliar, la vecina se desliza, la guardada baja), contadores de comparaciones e intercambios, el codigo con la linea que se ejecuta y la comparacion evaluada al costado, las variables, la consola y una explicacion de cada linea. Cada paso es una linea que Java ejecuto de verdad (trazada con el depurador de la JVM). Version sacijim Java 11 con los valores de la guia, codigo en Semana16_sacijim.zip.",
-              "explicacionTecnica": "Version sacijim Java 11: los valores exactos de la guia (14, 18, 11, 20, 15; 12, 16, 9, 18, 14; 17, 10, 15, 8, 19; 14, 18, 11, 20, 9, 16, 13, 15, 8, 19), Bubble Sort con dos for y la variable auxiliar, y la version optimizada con boolean intercambio y break.",
+              "tema": "Fundamentos de ordenamiento, 6 algoritmos (Bubble Sort, Selection Sort, Insertion Sort, Shell Sort, Merge Sort y Quick Sort), comparativa y simulaciones interactivas",
+              "descripcion": "Entregas de la semana: 6 simulaciones animadas linea por linea, 7 infografias (6 metodos de ordenamiento + comparativa) y el codigo fuente en NetBeans.",
+              "resumenChatbot": "Semana 16 de Algoritmos (guia \"Semana 15 - Metodos de ordenamiento de datos utilizando Java\"): Modulo 1 fundamentos del ordenamiento (leccion 1.1 que es ordenar, 1.2 arreglos y como recorrerlos, 1.3 comparar, intercambiar con variable auxiliar y organizar) y Modulo 2 metodos clasicos de ordenamiento (Bubble Sort, Selection Sort, Insertion Sort, Shell Sort, Merge Sort y Quick Sort). Proyecto NetBeans OrdenamientoDatos con las clases interactivas de la guia: RegistroCalificaciones (registro de 5 notas y reto mayor/menor sin ordenar), SistemaNotas (crear, recorrer con .length, modificar la nota del tercer estudiante y reto), SistemaIntercambio (comparar posiciones 0 y 1, intercambiar con temporal, metodo intercambiar para las posiciones 2 y 3 y reto comparar dos numeros) y SistemaOrdenamiento (Bubble Sort de 10 notas: ascendente mostrando cada pasada, descendente, metodos mostrarNotas, ordenarAscendente y ordenarDescendente y reto optimizado con variable booleana que se detiene cuando una pasada no hace intercambios), mas la implementacion de los 6 algoritmos de ordenamiento y su comparativa. Incluye simulaciones animadas linea por linea (trazadas con el depurador de la JVM: barras con pinza, intercambio con variable auxiliar en 3 pasos, contadores de comparaciones e intercambios, codigo activo, variables y consola) y 7 infografias (Bubble Sort, Selection Sort, Insertion Sort, Shell Sort, Merge Sort, Quick Sort y Comparativa de los 6 metodos). Version sacijim Java 11 con los valores de la guia, DAO/AlgoritmosOrdenamientoDAO con metodos estaticos (Merge Sort con dos subarreglos left y right y Quick Sort con pivote central) y Vista/EjecutarMetodos, codigo en Semana16_sacijim.zip.",
+              "explicacionTecnica": "Version sacijim Java 11: valores exactos de la guia (14, 18, 11, 20, 15; 12, 16, 9, 18, 14; 17, 10, 15, 8, 19; 14, 18, 11, 20, 9, 16, 13, 15, 8, 19), DAO/OrdenamientoDAO con Bubble Sort en dos ciclos for con variable auxiliar y version optimizada con boolean intercambio y break; y DAO/AlgoritmosOrdenamientoDAO con metodos estaticos (bubbleSort, selectionSort, insertionSort, shellSort, mergeSort con dos subarreglos left y right en combinar, y quickSort con pivote central y dos punteros) ejecutados desde Vista/EjecutarMetodos sobre {14, 18, 11, 20, 9, 16, 13, 15}.",
               "abierta": true,
               "baseUrl": "https://github.com/sacijim/portafolio/releases/download/semana16-algoritmos/",
               "archivos": [
@@ -2258,6 +2258,74 @@
                   "descargarUrl": "https://github.com/sacijim/portafolio/releases/download/semana16-algoritmos/Semana16_sacijim.zip",
                   "descargarTexto": "Descargar .zip",
                   "descargarNombre": "Semana16_sacijim.zip"
+                }
+              ],
+              "ejercicios": [
+                {
+                  "numero": "01",
+                  "titulo": "Metodos de ordenamiento (6 algoritmos + comparativa)",
+                  "tema": "Bubble Sort, Selection Sort, Insertion Sort, Shell Sort, Merge Sort, Quick Sort y comparativa de rendimiento",
+                  "explicacion": "Proyecto NetBeans OrdenamientoDatos (DAO/AlgoritmosOrdenamientoDAO con metodos estaticos y Vista/EjecutarMetodos en Java 11). Cada infografia presenta la idea del algoritmo, su complejidad, la traza paso a paso con barras, el codigo Java explicado linea por linea y la salida real de consola.",
+                  "metodos": [
+                    "Bubble Sort · bubbleSort · Compara pares vecinos con dos for y variable auxiliar · O(n^2)",
+                    "Selection Sort · selectionSort · Busca el menor de la zona pendiente y lo ubica al frente · O(n^2)",
+                    "Insertion Sort · insertionSort · Desplaza mayores a la derecha y acomoda cada valor en su posicion · O(n^2)",
+                    "Shell Sort · shellSort · Reduce el salto paso = n / 2 a la mitad en cada ronda hasta llegar a 1",
+                    "Merge Sort · mergeSort y combinar · Divide en mitades y une usando dos subarreglos (left y right) · O(n log n)",
+                    "Quick Sort · quickSort · Pivote central y particion con dos punteros de forma recursiva · O(n log n)",
+                    "Comparativa de los 6 metodos · Complejidad temporal y espacial, conteo real con Java 11 y criterio de uso"
+                  ],
+                  "items": [
+                    {
+                      "archivo": "01-BubbleSort.png",
+                      "titulo": "Bubble Sort",
+                      "subtitulo": "bubbleSort · Compara pares vecinos con dos for y variable auxiliar · O(n^2)",
+                      "alt": "Semana 16, Bubble Sort",
+                      "lightboxTitle": "Semana 16 · Bubble Sort"
+                    },
+                    {
+                      "archivo": "02-SelectionSort.png",
+                      "titulo": "Selection Sort",
+                      "subtitulo": "selectionSort · Busca el menor de la zona pendiente y lo ubica al frente · O(n^2)",
+                      "alt": "Semana 16, Selection Sort",
+                      "lightboxTitle": "Semana 16 · Selection Sort"
+                    },
+                    {
+                      "archivo": "03-InsertionSort.png",
+                      "titulo": "Insertion Sort",
+                      "subtitulo": "insertionSort · Desplaza mayores a la derecha y acomoda cada valor en su posicion · O(n^2)",
+                      "alt": "Semana 16, Insertion Sort",
+                      "lightboxTitle": "Semana 16 · Insertion Sort"
+                    },
+                    {
+                      "archivo": "04-ShellSort.png",
+                      "titulo": "Shell Sort",
+                      "subtitulo": "shellSort · Reduce el salto paso = n / 2 a la mitad en cada ronda hasta llegar a 1",
+                      "alt": "Semana 16, Shell Sort",
+                      "lightboxTitle": "Semana 16 · Shell Sort"
+                    },
+                    {
+                      "archivo": "05-MergeSort.png",
+                      "titulo": "Merge Sort",
+                      "subtitulo": "mergeSort y combinar · Divide en mitades y une usando dos subarreglos (left y right) · O(n log n)",
+                      "alt": "Semana 16, Merge Sort",
+                      "lightboxTitle": "Semana 16 · Merge Sort"
+                    },
+                    {
+                      "archivo": "06-QuickSort.png",
+                      "titulo": "Quick Sort",
+                      "subtitulo": "quickSort · Pivote central y particion con dos punteros de forma recursiva · O(n log n)",
+                      "alt": "Semana 16, Quick Sort",
+                      "lightboxTitle": "Semana 16 · Quick Sort"
+                    },
+                    {
+                      "archivo": "07-Comparativa.png",
+                      "titulo": "Comparativa de los 6 metodos",
+                      "subtitulo": "Complejidad temporal y espacial, conteo real con Java 11 y criterio de uso",
+                      "alt": "Semana 16, Comparativa de los 6 metodos",
+                      "lightboxTitle": "Semana 16 · Comparativa de los 6 metodos"
+                    }
+                  ]
                 }
               ]
             }
